@@ -1,0 +1,1296 @@
+%==============================================================
+% PLANTILLA TP - FIUBA
+% Editar solo la sección "DATOS DEL TRABAJO"
+%==============================================================
+\documentclass[titlepage,a4paper]{article}
+ 
+%--------------------------------------------------------------
+% PAQUETES
+%--------------------------------------------------------------
+
+\usepackage{float}
+\usepackage{subcaption}
+% Codificación e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel} % es-tabla: "Tabla" en vez de "Cuadro"
+ 
+% Página y formato
+\usepackage{a4wide}
+\usepackage{fancyhdr}
+\usepackage{float}
+
+% Matemática
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+ 
+% Gráficos y circuitos
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{
+    temporal/.style={
+        grid=major, xmin=0, xmax=1, domain=0:1, trig format plots=rad,
+        xlabel={Tiempo [s]}, ylabel={Amplitud},
+        tick label style={font=\small}, label style={font=\small},
+        title style={font=\small, yshift=-2pt},
+    },
+} 
+% Links (hyperref siempre casi al final; bookmark después de hyperref)
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{siunitx}
+%--------------------------------------------------------------
+% DATOS DEL TRABAJO (editar acá)
+%--------------------------------------------------------------
+\newcommand{\tptitulo}{Trabajo Práctico: Modulación AM y FM}
+\newcommand{\tpcorto}{Trabajo Practico}   % Texto del encabezado
+\newcommand{\materia}{[TB065] Señales y Sistemas}
+\newcommand{\curso}{Curso 2}                        % 1 = tarde, 2 = noche
+\newcommand{\cuatrimestre}{Segundo cuatrimestre de 2026}
+\newcommand{\grupo}{}
+\newcommand{\logo}{logofiuba.jpg}                   % Ruta del logo
+ \pgfplotsset{
+    punto/.style={only marks, mark=*, mark size=1.5pt, blue},
+    espectro/.style={
+        grid=major, grid style={gray!40},
+        xmin=6000, xmax=10000, xtick={6000,8000,10000},
+        scaled x ticks=false,
+        tick label style={font=\small}, label style={font=\small},
+        title style={font=\small, yshift=-2pt},
+    },
+    temporal/.style={
+        grid=major, xmin=0, xmax=1, domain=0:1, trig format plots=rad,
+        xlabel={Tiempo [s]}, ylabel={Amplitud},
+        tick label style={font=\small}, label style={font=\small},
+        title style={font=\small, yshift=-2pt},
+    },
+}
+%--------------------------------------------------------------
+% ENCABEZADO Y PIE DE PÁGINA
+%--------------------------------------------------------------
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\tpcorto}
+\fancyhead[R]{Señales y Sistemas - FIUBA}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+ 
+%==============================================================
+\begin{document}
+ 
+%--------------------------------------------------------------
+% CARÁTULA
+%--------------------------------------------------------------
+\begin{titlepage}
+    \hfill\includegraphics[width=6cm]{\logo}
+    \centering
+    \vfill
+    {\Huge \textbf{\tptitulo}}
+    \vskip2cm
+    {\Large \materia\\
+    \curso \\
+    \cuatrimestre \\
+    \grupo}
+    \vfill
+    \begin{tabular}{ | l | l | }
+        \hline
+        Maizares Bruno & 112959 \\ \hline
+        Cingolani Camilo & 112744 \\ \hline
+        Sorroza Fausto & 112909 \\ \hline
+    \end{tabular}
+    \vfill
+    \vfill
+\end{titlepage}
+ 
+%--------------------------------------------------------------
+% ÍNDICE
+%--------------------------------------------------------------
+\tableofcontents
+\newpage
+ 
+%--------------------------------------------------------------
+% CONTENIDO
+%--------------------------------------------------------------
+\setcounter{section}{-1} % La introducción queda numerada como sección 0
+ 
+\section{Introducción}\label{sec:intro}
+
+En el presente trabajo se estudian señales en el dominio del tiempo y de la frecuencia, y se explora el proceso de modulación y demodulación en amplitud. En primer lugar, se analizan múltiples señales generadas mediante código de Python, observando el efecto de su amplitud, frecuencia y fase en la representación gráfica en el tiempo. Asimismo, se muestrea y analiza un archivo en formato .WAV, y se explora el efecto de la frecuencia de muestreo en el trazado de la señal que representa.
+
+Luego, se utiliza la FFT como herramienta para el análisis frecuencial de una señal, relacionándolo con su comportamiento temporal, y se emplean espectrogramas para estudiar cómo varía su contenido en frecuencia a lo largo del tiempo. Por último, se utiliza el programa Audacity para modular y demodular diferentes señales según sea requerido.
+
+\section{Generación de Cosenos}\label{sec:conclusiones}
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            temporal,
+            group style={group size=1 by 4, vertical sep=1.3cm, x descriptions at=edge bottom},
+            width=0.88\textwidth, height=2.6cm, samples=400,
+        ]
+        \nextgroupplot[ymin=-1.3, ymax=1.3, title={$x_1(t) = \cos(2\pi \cdot 5t)$}]
+        \addplot[blue, thick, no marks] {cos(2*pi*5*x)};
+
+        \nextgroupplot[ymin=-2.6, ymax=2.6, title={$x_2(t) = 2\cos(2\pi \cdot 5t)$}]
+        \addplot[green!60!black, thick, no marks] {2*cos(2*pi*5*x)};
+
+        \nextgroupplot[ymin=-1.3, ymax=1.3, title={$x_3(t) = \cos(2\pi \cdot 10t)$}]
+        \addplot[red, thick, no marks] {cos(2*pi*10*x)};
+
+        \nextgroupplot[ymin=-1.3, ymax=1.3, title={$x_4(t) = \cos(2\pi \cdot 5t + \pi/2)$}]
+        \addplot[magenta, thick, no marks] {cos(2*pi*5*x + pi/2)};
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Señales $x_1(t)$, $x_2(t)$, $x_3(t)$ y $x_4(t)$.}
+    \label{fig:cosenos}
+\end{figure}
+
+\textbf{1. ¿Qué efecto produce aumentar la amplitud?}
+\\
+\\
+Aumentar la amplitud en estas funciones cosenoidales provoca que el módulo de los valores pico sea mayor, en el caso de $x_1(t)$, $x_3(t)$ y $x_4(t)$ cuyo valor de amplitud es igual a $1$, sus picos se encuentran limitados entre los valores 1 y -1. En el caso de $x_2(t)$ cuya amplitud es igual a 2, los valores pico de la señal oscilarán entre 2 y -2.  
+\\
+\\
+\textbf{2. ¿Qué efecto produce aumentar la frecuencia?}
+\\
+\\
+Aumentar la frecuencia provoca que las oscilaciones se produzcan en menores intervalos de tiempo, logrando así que el período disminuya debido a la relación inversa que existe entre estas dos magnitudes ($f=\frac{1}{T}$). Es decir, la señal oscila más rápido en el dominio del tiempo, por lo que vuelve a repetir valores de amplitud en menor tiempo.
+\\
+\\
+\textbf{¿Qué efecto produce modificar la fase?}
+\\
+\\
+Modificar la fase desplaza la señal horizontalmente. El sentido del desplazamiento depende del signo que tenga la fase, por lo que la señal se desplazará hacia la izquierda si la fase es positiva o, en su defecto, hacia la derecha en el caso de que sea negativa. Notar que la señal $x_4(t)$ contiene la misma frecuencia y amplitud que la señal $x_1(t)$ pero se encuentra desplazada $\pi/2$ hacia la izquierda en el tiempo debido a su fase inicial positiva.
+
+\section{Suma de Cosenos}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            temporal, width=0.88\textwidth, height=4cm, samples=400,
+            ymin=-1.8, ymax=1.8, xtick={0,0.2,...,1},
+            title={$x_5(t) = \cos(2\pi \cdot 5t) + 0{,}5\cos(2\pi \cdot 20t)$},
+        ]
+        \addplot[cyan, thick, no marks] {cos(2*pi*5*x) + 0.5*cos(2*pi*20*x)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Señal de cosenos sumados.}
+    \label{fig:suma}
+\end{figure}
+
+\textbf{1. ¿La señal sigue siendo periódica?}
+\\
+\\
+Sí, la suma $x(t)=x_1(t)+x_2(t)$ de dos señales periódicas es periódica si existe un tiempo $T=k_1T_1=k_2T_2$ con $k_1,k_2\in\mathbb{Z}$, es decir, si
+\[\frac{T_1}{T_2}=\frac{f_2}{f_1}=\frac{k_2}{k_1}\in\mathbb{Q}.\]
+Si el cociente de frecuencias fuera irracional (como $\sqrt{2}$, $\pi$ o $e$) no existirían tales enteros y nunca habría un período común. Aquí $\frac{f_1}{f_2}=\frac{5\,\mathrm{Hz}}{20\,\mathrm{Hz}}=\frac{1}{4}$, que es racional, y la señal tiene período $T=0{,}2$ s.
+
+\textbf{2. ¿Puede identificarse visualmente la presencia de más de una frecuencia?}
+\\
+\\
+Sí, tenemos la frecuencia más chica de $5 Hz$ que nos da la forma de la envolvente de la señal, es decir, las subidas y bajadas más lentas de la señal. Por otro lado, la frecuencia más alta, de $20 Hz$, pueden observarse en las oscilaciones más breves que barren a la forma general de la señal.
+\\
+
+
+\textbf{3. Compare esta señal con las obtenidas en el ejercicio anterior.}
+\\
+\\
+Esta señal ya no es una sinusoide pura al sumar dos componentes de distinta frecuencia, su forma de onda deja de ser un coseno, aunque sigue siendo suave y periódica. Además, su valor máximo aumenta, ya que en los instantes en que ambas componentes coinciden en fase se suman sus amplitudes, alcanzando un pico de $1{,}5$.
+
+\section{Lectura de un archivo de audio}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{senal_completa.pdf}
+    \caption{Señal de audio completa (ambos canales).}
+    \label{fig:audio_completo}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{primeros_50_ms.pdf}
+    \caption{Primeros 50 ms de la señal.}
+    \label{fig:audio_50ms}
+\end{figure}
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{primeros_500_ms.pdf}
+    \caption{Primeros 500 ms de la señal.}
+    \label{fig:audio_500ms}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|r|}
+        \hline
+        \textbf{Parámetro} & \textbf{Valor} \\ \hline
+        Frecuencia de muestreo & \SI{44100}{\hertz} \\ \hline
+        Cantidad de canales & 2 \\ \hline
+        Cantidad de muestras & 491904 \\ \hline
+        Duración & \SI{11.154}{\second} \\ \hline
+    \end{tabular}
+    \caption{Características del archivo de audio.}
+    \label{tab:audio}
+\end{table}
+\textbf{1. ¿Qué diferencia observa entre una señal real y las señales generadas matemáticamente?}
+\\
+\\
+Las señales reales, a diferencia de las generadas matemáticamente, suelen tener formas mas erráticas y no necesariamente cumple esa periodicidad que se observaba en las gráficas de los primeros incisos.
+
+Por otro lado, si comparamos a ambas con las señales observadas en los gráficos, que son producto de un sistema computarizado, tenemos una diferencia clave en la cantidad de muestras entre un punto y otro. Para una señal real, tenemos infinitos valores para un intervalo temporal, mientras que para una señal computarizada, debemos muestrear los valores con una determinada frecuencia de muestreo. Mientras más grande sea la frecuencia, más fiel a la señal real será la representación digital.
+\\
+\\
+\textbf{2. ¿Por qué es importante conocer la frecuencia de muestreo?}
+\\
+\\
+Si no se conociese la frecuencia de muestreo los arreglos que se obtienen al leer el archivo no tendrían referencia temporal. Podemos saber la duración del archivo si dividimos la cantidad de muestras entre la frecuencia de muestreo.
+\\
+\\
+\textbf{3. ¿Qué información puede obtener observando el gráfico temporal?}
+\\
+\\
+El gráfico temporal permite observar la duración del audio, la evolución de su amplitud (envolvente) y detectar silencios, cambios de intensidad y posible saturación. En el caso estéreo, también permite comparar ambos canales.
+
+\section{Generación de Tonos}
+Utilizamos un código en Python para generar un tono en un archivo .WAV para cada una de estas señales:
+
+$$x_1(t)=\cos{(2 \pi \cdot 440t)}$$
+$$x_2(t)=\cos{(2 \pi \cdot 880t)}$$
+
+
+\textbf{1. ¿Cuál de los dos sonidos parece más grave?}
+\\\\
+El sonido de $440 Hz$ es notoriamente más grave.
+\\\\
+\textbf{2. ¿Cuál parece más agudo?}
+\\\\
+El sonido de $880 Hz$ es el más agudo de los dos.
+\\\\
+\textbf{3. ¿Qué parámetro de la señal determina esta diferencia?}
+\\
+\\
+La frecuencia, ya que a mayor frecuencia, mayor cantidad de oscilaciones por segundo, causando una vibración mecánica mayor en las partículas del aire que transmiten el sonido. Esto hace vibrar el tímpano humano más rápido, lo que nos permite escuchar un tono más agudo.
+Por el contrario, con el tono más grave, la vibración mecánica de las partículas de aire es menor, por lo que nuestro tímpano vibra más lento, traduciéndose en la escucha de un ruido más grave.
+
+\section{Observación de una señal desconocida}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={group size=1 by 2, vertical sep=1.5cm, x descriptions at=edge bottom},
+            width=0.88\textwidth, height=3.6cm,
+            domain=0:1, samples=400, trig format plots=rad,
+            grid=major, xmin=0, xmax=1, xtick={0,0.2,...,1},
+            xlabel={Tiempo [s]}, ylabel={Amplitud},
+            tick label style={font=\small}, label style={font=\small},
+            title style={font=\small, yshift=-2pt},
+        ]
+        \nextgroupplot[ymin=-1.8, ymax=1.8, title={$x(t) = (1 + 0{,}5\cos(2\pi t))\cos(2\pi \cdot 20t)$ y su envolvente}]
+        \addplot[blue, thick, no marks] {(1 + 0.5*cos(2*pi*x)) * cos(2*pi*20*x)};
+        \addplot[red, dashed, thick, samples=200] {1 + 0.5*cos(2*pi*x)};
+        \addplot[red, dashed, thick, samples=200] {-(1 + 0.5*cos(2*pi*x))};
+
+        \nextgroupplot[ymin=-1.2, ymax=1.2, title={Coseno de frecuencia $20$ Hz: $\cos(2\pi \cdot 20t)$}]
+        \addplot[blue, thick, no marks] {cos(2*pi*20*x)};
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Arriba: señal modulada en amplitud (AM) con su envolvente superior e inferior. Abajo: señal cosenoidal de frecuencia $20$ Hz.}
+    \label{fig:am_coseno}
+\end{figure}
+
+\textbf{Comparación entre señal modulada y cosenoidal simple}
+
+
+Si observamos las señales representadas en la Figura~\ref{fig:am_coseno}, podemos notar que, mientras el coseno simple de 20 Hz (abajo) mantiene una amplitud constante, la señal modulada (arriba) presenta una amplitud variable en el tiempo que está determinada por una envolvente de 1 Hz, por lo que el patrón de dicha envolvente se repite cada 1 s. Además, también podemos notar que la cantidad de ciclos en 1 s de ambas señales es la misma, por lo que la señal modulada de la Figura~\ref{fig:am_coseno} tiene la misma frecuencia que el coseno simple de 20 Hz.
+Este fenómeno se conoce como modulación en amplitud (AM), ya que la amplitud de una señal portadora, en este caso el coseno de 20 Hz, varía en función de otra señal de menor frecuencia, denominada señal moduladora. En este caso, la señal moduladora tiene una frecuencia de 1 Hz y es la responsable de producir la variación periódica de la amplitud de la portadora.
+
+
+
+\section{Espectro de un tono modulado }
+
+En primer lugar, veamos la forma de la señal $s_0$ tras ser graficada en Python en un tramo de 10ms (para poder observar mejor la oscilación de la señal portadora que está dentro de la envolvente).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.9\textwidth,
+            height=4.5cm,
+            xlabel={Tiempo [ms]},
+            ylabel={Amplitud},
+            xmin=0, xmax=10,
+            ymin=-1.8, ymax=1.8,
+            grid=major,
+            grid style={gray!40},
+            legend style={
+                at={(0.5,1.05)},
+                anchor=south,
+                legend columns=-1,
+                font=\small,
+                draw=black!20,
+                fill=white
+            },
+            tick label style={font=\small},
+            label style={font=\small}
+        ]
+            \addplot[blue, thick, samples=600, domain=0:10]
+                {(1 + 0.5 * cos(deg(2 * pi * 0.2 * x))) * cos(deg(2 * pi * 4 * x))};
+            \addlegendentry{$s_0(t)$}
+
+            \addplot[red, dashed, thick, samples=200, domain=0:10]
+                {1 + 0.5 * cos(deg(2 * pi * 0.2 * x))};
+            \addlegendentry{Envolvente $\pm(1 + \mu\cos(2\pi f_0 t))$}
+
+            \addplot[red, dashed, thick, samples=200, domain=0:10]
+                {- (1 + 0.5 * cos(deg(2 * pi * 0.2 * x)))};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Gráfico de $s_0$ en $10\;\mathrm{ms}$.}
+    \label{fig:am_senal}
+\end{figure}
+
+
+\textbf{1. Obtención analítica de la transformada de Fourier $s_0$}
+\\
+\\
+Teniendo en cuenta la señal $s_0(t)$, la podemos reescribir con una propiedad trigonométrica como
+\[
+    s_0(t)=\cos(\omega_c t)+\tfrac{\mu}{2}\left[\cos\big((\omega_c+\omega_0)t\big)+\cos\big((\omega_c-\omega_0)t\big)\right],
+\]
+donde $\omega_0 = 2\pi f_0$ y $\omega_c = 2\pi f_c$. Como la transformada de Fourier de un coseno es
+$\cos(\omega_1 t)\leftrightarrow \pi\left[\delta(\omega-\omega_1)+\delta(\omega+\omega_1)\right]$,
+transformando cada término de $s_0(t)$ y sumándolos, gracias a la linealidad, obtenemos
+\begin{align*}
+    S_0(\omega) &= \pi\left[\delta(\omega-\omega_c)+\delta(\omega+\omega_c)\right] \\
+                &\quad + \tfrac{\mu\pi}{2}\left[\delta(\omega-\omega_c-\omega_0)+\delta(\omega+\omega_c+\omega_0)+\delta(\omega-\omega_c+\omega_0)+\delta(\omega+\omega_c-\omega_0)\right].
+\end{align*}
+Reemplazando las constantes por los valores $f_0=200$ Hz, $f_c=8$ kHz y $\mu=\frac{1}{2}$, obtenemos la transformada de Fourier de la señal que se nos pidió analizar en la primera parte del TP:
+\begin{align*}
+    S_0(\omega) &= \pi\left[\delta(\omega-2\pi\,8000)+\delta(\omega+2\pi\,8000)\right] \\
+                &\quad + \tfrac{\pi}{4}\left[\delta(\omega-2\pi\,7800)+\delta(\omega+2\pi\,7800)+\delta(\omega-2\pi\,8200)+\delta(\omega+2\pi\,8200)\right].
+\end{align*}
+
+
+
+
+\textbf{2. Comparación de FFT con resultado analítico}
+\\
+
+
+
+
+A continuación se adjuntan los gráficos de la FFT realizada por el código de Python, junto con la transformada analítica.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            espectro,
+            group style={group size=2 by 1, horizontal sep=1.9cm, y descriptions at=all},
+            width=0.4\textwidth, height=4cm,
+            ymin=0, xlabel={Frecuencia (Hz)}, ylabel={Magnitud},
+        ]
+        \nextgroupplot[title={FFT}, ymax=1.2, ytick={0,0.25,1}]
+        \addplot[punto] coordinates {(7800, 0.25) (8000, 1.0) (8200, 0.25)};
+
+        \nextgroupplot[title={Analítico}, ymax=3.6, ytick={0,0.7854,3.1416}, yticklabels={0,$\pi/4$,$\pi$}]
+        \addplot[punto] coordinates {(7800, 0.7854) (8000, 3.1416) (8200, 0.7854)};
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Espectro de magnitud de $s_0(t)$ calculado con la FFT (izquierda) y analítico, con el peso de cada delta (derecha).}
+    \label{fig:espectro_mu05}
+\end{figure}
+
+Al comparar los espectros de la Figura~\ref{fig:espectro_mu05}, vemos que la magnitud de la FFT no coincide con la del resultado analítico, sino que está escalada respecto de él. Las posiciones de los picos ($7800$, $8000$ y $8200$ Hz) y la proporción entre ellos coinciden: las bandas laterales valen $1/4$ de la portadora en ambos casos. La diferencia está en la escala: en la transformada analítica las deltas pesan $\pi$ (portadora) y $\pi/4$ (bandas laterales), mientras que en la FFT los picos valen $1$ y $1/4$, es decir, hay un factor $\pi$ entre ambas. Este escalamiento no depende de la duración de la ventana temporal, sino de la cantidad de muestras $N$ con que se calcula la FFT.
+
+\textbf{3. Repeticiones con diferentes duraciones}
+
+A continuación se muestran los gráficos para las FFT pero con duraciones de 2ms, 5ms, 10ms y 50ms respectivamente.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={
+                group size=2 by 2,
+                horizontal sep=1.3cm,
+                vertical sep=1.5cm,
+                x descriptions at=edge bottom,
+                y descriptions at=edge left,
+            },
+            width=0.43\textwidth, height=3.4cm,
+            xmin=6000, xmax=10000, xtick={6000,8000,10000},
+            ymin=0, ymax=1.3, ytick={0,0.5,1},
+            scaled x ticks=false,
+            xlabel={Frecuencia (Hz)}, ylabel={Amplitud},
+            grid=major, grid style={gray!40},
+            tick label style={font=\small}, label style={font=\small},
+            title style={font=\small, yshift=-2pt},
+        ]
+
+        \nextgroupplot[title={$T=2$ ms}]
+        \addplot[only marks, mark=*, mark size=1.5pt, blue] coordinates {
+            (6000, 0.033) (6500, 0.045) (7000, 0.067) (7500, 0.165)
+            (8000, 1.120) (8500, 0.175) (9000, 0.075) (9500, 0.052)
+            (10000, 0.033)
+        };
+
+        \nextgroupplot[title={$T=5$ ms}]
+        \addplot[only marks, mark=*, mark size=1.5pt, blue] coordinates {
+            (6000, 0) (6200, 0) (6400, 0) (6600, 0) (6800, 0)
+            (7000, 0) (7200, 0) (7400, 0) (7600, 0)
+            (7800, 0.25) (8000, 1.0) (8200, 0.25)
+            (8400, 0) (8600, 0) (8800, 0)
+            (9000, 0) (9200, 0) (9400, 0) (9600, 0) (9800, 0) (10000, 0)
+        };
+
+        \nextgroupplot[title={$T=10$ ms}]
+        \addplot[only marks, mark=*, mark size=1.5pt, blue] coordinates {
+            (6000, 0) (6100, 0) (6200, 0) (6300, 0) (6400, 0)
+            (6500, 0) (6600, 0) (6700, 0) (6800, 0) (6900, 0)
+            (7000, 0) (7100, 0) (7200, 0) (7300, 0) (7400, 0)
+            (7500, 0) (7600, 0) (7700, 0)
+            (7800, 0.25) (7900, 0) (8000, 1.0) (8100, 0) (8200, 0.25)
+            (8300, 0) (8400, 0) (8500, 0) (8600, 0) (8700, 0)
+            (8800, 0) (8900, 0) (9000, 0) (9100, 0) (9200, 0)
+            (9300, 0) (9400, 0) (9500, 0) (9600, 0) (9700, 0)
+            (9800, 0) (9900, 0) (10000, 0)
+        };
+
+        \nextgroupplot[title={$T=50$ ms}]
+        \addplot[only marks, mark=*, mark size=1.5pt, blue] coordinates {
+            (7800, 0.25) (8000, 1.0) (8200, 0.25)
+        };
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Espectro discreto para $T=2$ ms ($N=192$, $\Delta f=500$ Hz), $5$ ms ($N=480$, $\Delta f=200$ Hz), $10$ ms ($N=960$, $\Delta f=100$ Hz) y $50$ ms ($N=4800$, $\Delta f=20$ Hz).}
+    \label{fig:tramos}
+\end{figure}
+
+Como podemos ver, a medida que baja el T, el lóbulo principal de la Sinc proveniente de efectuar la Transformada de Fourier a la ventana (un escalón) se ensancha, causando una distorsión en el muestreo de las frecuencias cercanas a dicho lóbulo, es decir, una disminución de resolución frecuencial. La relación directa es:
+
+$$\Delta f_{lobulo}=\frac{2}{T}$$
+
+
+
+\textbf{4. Variaciones en cálculo de FFT con 2 ms}
+\\
+
+A continuación, se representan los gráficos de magnitud en función de la frecuencia para las FFT de muestras iguales a el largo del tramo de 2 ms (N=192,N=1024 y N=8192 puntos).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            espectro,
+            group style={
+                group size=3 by 1,
+                horizontal sep=0.9cm,
+                y descriptions at=edge left,
+            },
+            width=0.26\textwidth, height=3.8cm,
+            xmin=7000, xmax=9000, xtick={7000,8000,9000},
+            ymin=0, ymax=118, ytick={0,50,100},
+            xlabel={Frecuencia (Hz)}, ylabel={Magnitud},
+        ]
+        \nextgroupplot[title={$N=192$}]
+        \addplot[punto] coordinates {
+            (7000, 6.7) (7500, 16.4) (8000, 106.0) (8500, 16.4) (9000, 6.7)
+        };
+
+        \nextgroupplot[title={$N=1024$}]
+        \addplot[punto, mark size=1.2pt] coordinates {
+            (7250, 20.1) (7400, 16.5) (7500, 15.8)
+            (7600, 31.9) (7700, 55.6) (7781, 78.9)
+            (7875, 97.5) (7968, 106.8) (8062, 105.7)
+            (8156, 93.4) (8250, 72.8) (8343, 48.3)
+            (8437, 26.1) (8531, 15.2) (8625, 19.8)
+            (8750, 19.5) (8900, 13.4)
+        };
+
+        \nextgroupplot[title={$N=8192$}]
+        \addplot[punto, mark size=1pt] coordinates {
+            (7000, 6.7) (7100, 11.2) (7200, 17.6) (7300, 20.4)
+            (7400, 16.5) (7500, 16.8) (7600, 31.9) (7700, 55.6)
+            (7800, 81.3) (7900, 101.4) (8000, 107.5) (8100, 99.8)
+            (8200, 80.1) (8300, 54.3) (8400, 31.2) (8500, 16.9)
+            (8600, 18.2) (8700, 22.4) (8800, 18.1) (8900, 11.3)
+        };
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Módulo de la FFT del tramo de 2 ms con $N=192$ puntos y con zero-padding hasta $N=1024$ y $N=8192$ puntos.}
+    \label{fig:fft_n}
+\end{figure}
+
+
+
+
+
+
+
+
+Si analizamos las magnitudes presentes en la Figura~\ref{fig:fft_n}, podemos ver que también están escaladas con respecto a la transformada de la señal original $S(\omega)$. En el caso de la FFT, como es equivalente a muestrear la transformada de Fourier de la señal $s_0(t)$ ventaneada en las frecuencias $f_k = k \frac{f_s}{N}$, el factor de escalado depende de la cantidad de muestras procesadas en el tramo de interés ($N_L$), parámetro que depende únicamente del largo del tramo temporal que tomemos de la señal y de la frecuencia de muestreo que utilicemos para tomar muestras.\\
+Idealmente, la magnitud de cada pico presente en la FFT es proporcional a $N_L$, factor independiente de la cantidad de puntos utilizados para representar la FFT. Por eso, en los casos donde se utiliza zero-padding, el factor de escalamiento es el mismo (los picos de la Figura~\ref{fig:fft_n} valen aproximadamente $106$ en los tres casos), y lo único que cambia entre los diferentes gráficos es la resolución con la que se muestrea la transformada $S(\omega)$, donde el parecido entre los gráficos de FFT y la transformada es proporcional a la cantidad de puntos que se tomen.
+\\
+\\
+\textbf{5. Comparación de FFT con resultado analítico con diferentes coeficientes y señal}
+
+Para $\mu=0{,}3$, la transformada de Fourier analítica pasa a ser
+\begin{align*}
+    S_0(\omega) &= \pi\left[\delta(\omega - 2\pi\,8000) + \delta(\omega + 2\pi\,8000)\right] \\
+                &\quad + \tfrac{3\pi}{20}\left[\delta(\omega - 2\pi\,7800) + \delta(\omega + 2\pi\,7800) + \delta(\omega - 2\pi\,8200) + \delta(\omega + 2\pi\,8200)\right]
+\end{align*}
+
+Para $\mu=1$:
+\begin{align*}
+    S_0(\omega) &= \pi\left[\delta(\omega - 2\pi\,8000) + \delta(\omega + 2\pi\,8000)\right] \\
+                &\quad + \tfrac{\pi}{2}\left[\delta(\omega - 2\pi\,7800) + \delta(\omega + 2\pi\,7800) + \delta(\omega - 2\pi\,8200) + \delta(\omega + 2\pi\,8200)\right]
+\end{align*}
+
+Para $\cos(2\pi f_0 t)\cos(2\pi f_c t)$, la expresión cambia a
+\[
+    S(\omega) = \tfrac{\pi}{2}\left[\delta(\omega - 2\pi\,7800) + \delta(\omega + 2\pi\,7800) + \delta(\omega - 2\pi\,8200) + \delta(\omega + 2\pi\,8200)\right]
+\]
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            espectro,
+            group style={
+                group size=2 by 3,
+                horizontal sep=1.8cm,
+                vertical sep=1.1cm,
+                x descriptions at=edge bottom,
+                y descriptions at=all,
+            },
+            width=0.38\textwidth, height=3cm,
+            ymin=0,
+            xlabel={Frecuencia (Hz)},
+        ]
+        % Fila 1: mu = 0,3
+        \nextgroupplot[title={Analítico}, ylabel={$\mu=0{,}3$}, ymax=3.6,
+            ytick={0,0.4712,3.1416}, yticklabels={0,$3\pi/20$,$\pi$}]
+        \addplot[punto] coordinates {(7800, 0.4712) (8000, 3.1416) (8200, 0.4712)};
+        \nextgroupplot[title={FFT}, ymax=1.2,
+            ytick={0,0.15,1}, yticklabels={0,$0{,}15$,$1$}]
+        \addplot[punto] coordinates {(7800, 0.15) (8000, 1.0) (8200, 0.15)};
+
+        % Fila 2: mu = 1
+        \nextgroupplot[ylabel={$\mu=1$}, ymax=3.6,
+            ytick={0,1.5708,3.1416}, yticklabels={0,$\pi/2$,$\pi$}]
+        \addplot[punto] coordinates {(7800, 1.5708) (8000, 3.1416) (8200, 1.5708)};
+        \nextgroupplot[ymax=1.2,
+            ytick={0,0.5,1}, yticklabels={0,$0{,}5$,$1$}]
+        \addplot[punto] coordinates {(7800, 0.5) (8000, 1.0) (8200, 0.5)};
+
+        % Fila 3: producto de cosenos
+        \nextgroupplot[ylabel={Producto}, ymax=3.6,
+            ytick={0,1.5708}, yticklabels={0,$\pi/2$}]
+        \addplot[punto] coordinates {(7800, 1.5708) (8200, 1.5708)};
+        \nextgroupplot[ymax=1.2,
+            ytick={0,0.5}, yticklabels={0,$0{,}5$}]
+        \addplot[punto] coordinates {(7800, 0.5) (8200, 0.5)};
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Magnitud analítica, con el peso de cada delta (izquierda), y módulo de la FFT (derecha) para $\mu=0{,}3$, para $\mu=1$ y para el producto de cosenos $\cos(2\pi f_0 t)\cos(2\pi f_c t)$.}
+    \label{fig:mu_prod}
+\end{figure}
+
+Al analizar los gráficos de las magnitudes de las transformadas y de las FFTs para los distintos casos, se aprecia la misma relación que en el punto 2: las posiciones de los picos y la proporción entre ellos coinciden, y la FFT normalizada equivale al resultado analítico dividido por $\pi$. En particular, la relación entre las bandas laterales y la portadora es $\mu/2$ en ambos, mientras que en el producto de cosenos desaparece la portadora.
+
+\textbf{¿A partir de qué duración del tramo se distinguen las tres componentes del espectro? ¿Qué
+relación tiene esa duración con $f_0$?}
+\\
+Para distinguir todas las componentes frecuenciales en una FFT, es escencial que la resolución espectral $\Delta f=\frac{1}{T}$ sea menor o igual que la distancia (en frecuencia) que separa a las distintas componentes entre sí, donde en la modulación AM, esta distancia es justamente la frecuencia $f_0$. Si la resolución espectral de la FFT no cumple con ser menor o igual a $f_0$, existiría una superposición entra las magnitudes contiguas y no se podría diferenciarlas a simple vista en una representación gráfica. 
+
+
+\section{Espectrograma de una señal de voz}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_5ms.png}
+        \caption{Ventana de 5 ms.}
+        \label{fig:mt_5ms}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_40ms.png}
+        \caption{Ventana de 40 ms.}
+        \label{fig:mt_40ms}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_5ms_nfft_aumentado.png}
+        \caption{Ventana de 5 ms y \texttt{nfft} = 4096.}
+        \label{fig:mt_5ms_nfft}
+    \end{subfigure}
+    \caption{Espectrogramas de $m(t)$.}
+    \label{fig:mt}
+\end{figure}
+
+% ---------- s(t) ----------
+
+Un espectrograma es una herramienta visual fundamental que permite analizar las componentes frecuenciales de una señal a lo largo del tiempo. Este análisis se logra dividiendo la señal en pequeños intervalos temporales de igual duración, denominados ventanas. El proceso consiste en aislar la primera ventana, calcular su contenido frecuencial y graficar los resultados en una columna, donde la intensidad del color representa la magnitud de cada frecuencia particular; luego, este procedimiento se repite secuencialmente para las siguientes ventanas. La elección de la longitud de la ventana es crítica, ya que genera un compromiso entre la resolución temporal y la resolución frecuencial.
+
+Al analizar los espectrogramas de las señales $m(t)$ y $s(t)$, se evidencian diferencias significativas dependiendo de si se utiliza una ventana de 5 ms o de 40 ms. Una ventana relativamente larga, como la de 40 ms, ofrece una mayor precisión en el dominio de la frecuencia. Al proporcionar al algoritmo un fragmento de audio de mayor duración, este es capaz de distinguir distintos tonos con mucha más exactitud. Sin embargo, esta configuración carece de la precisión necesaria para representar eventos rápidos o sonidos de corta duración, dado que el sistema no puede determinar el instante exacto en el que ocurrieron dentro de ese intervalo.
+
+Por el contrario, el uso de una ventana corta, como la de 5 ms, proporciona una resolución temporal superior. Al procesar fragmentos de audio más breves, el espectrograma adquiere la capacidad de mostrar nítidamente los sonidos bruscos y transitorios. El costo de esta ventaja temporal es una considerable pérdida de precisión al momento de identificar las frecuencias exactas de los sonidos de mayor duración.
+
+Estas diferencias se hacen visibles al observar los espectrogramas de la señal $m(t)$ con ambas configuraciones. Con la ventana de 40 ms se aprecia una alta resolución en el eje de las frecuencias, lo que se traduce en líneas horizontales mucho más definidas y menos difuminadas. No obstante, en los extremos de la señal, donde ocurren variaciones acústicas abruptas producto del comienzo y el fin del habla, las transiciones temporales se observan borrosas. En contraste, el espectrograma generado con la ventana menor de 5 ms captura estos cambios bruscos de inicio y fin con gran claridad, aunque sacrifica notablemente la definición de las franjas frecuenciales en el resto del análisis provocando que se vean difusas. 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_s_t_5ms.png}
+        \caption{Ventana de 5 ms.}
+        \label{fig:st_5ms}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_s_t_40ms.png}
+        \caption{Ventana de 40 ms.}
+        \label{fig:st_40ms}
+    \end{subfigure}
+    \caption{Espectrogramas de $s(t)$.}
+    \label{fig:st}
+\end{figure}
+
+En el espectrograma de $s(t)$, las componentes de la voz se distribuyen de forma simétrica por encima y por debajo de la banda horizontal ubicada en $f_c = 8000\,\mathrm{Hz}$. Estas componentes aparecen duplicadas debido a que la señal original $m(t)$ se multiplica por un coseno, esta multiplicación en el dominio del tiempo equivale a una convolución en el dominio de la frecuencia con dos deltas de Dirac situadas en $\pm 8000\,\mathrm{Hz}$. Dicha convolución copia y desplaza el espectro de $m(t)$ hacia ambas frecuencias, lo que produce la repetición observada en el espectrograma.
+
+Por otra parte, la línea horizontal continua y de alta intensidad en $f_c = 8000\,\mathrm{Hz}$ corresponde a la señal coseno, también llamada portadora. Al tratarse de un tono puro de frecuencia constante, su representación en el espectrograma es una línea recta que se mantiene invariable a lo largo del tiempo. Esto se hace mas evidente si escuchamos el audio .wav de la señal s(t) donde puede oírse un tono agudo constante y muy fuerte por encima de la voz.\\
+
+
+\textbf{¿Qué se observa con la ventana larga que no se observa con la corta, y viceversa? Relacionar
+con lo obtenido en el Ejercicio 1.}
+\\
+
+Teniendo en cuenta lo desarrollado en el Ejercicio 1, si comparamos las Figura 13, podemos notar como el efecto de solapamiento de frecuencias para la ventana corta está presente incluso en el espectrograma. En la figura 13(a) se utilizó una ventana de 5 ms, la cual no cumple con la relación $\Delta f \leq f_0$, ya que con una ventana de 5 ms, obtenemos:
+
+$$\Delta f = \frac{1}{0,005 s} = 200 Hz $$
+
+Pero el audio grabado en $m(t)$ contiene una $f_0$ aproximadamente igual a 100 Hz, por lo que la resolución espectral no cumple con la condición de resolución para poder discernir los armónicos individuales de la voz. Esto se traduce en un solapamiento entre las frecuencias contiguas y, para poder contrarrestar el solapamiento, es necesario utilizar una ventana con una duración mayor a los 10 ms ($T \ge 1/f_0 = 10\text{ ms}$).\\
+En el caso donde la ventana utilizada es de 40 ms y sí se cumple la condición de la resolución espectral, podemos ver cómo los armónicos se separan en líneas independientes, sin superposición entre frecuencias contiguas.
+
+\section{Demodulación (AM)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{EspectogramaV(t).png}
+    \caption{Espectrograma de la señal intermedia $v(t)$.}
+    \label{fig:vt}
+\end{figure}
+
+Como la señal $s(t)$ ya poseía una componente portadora de $8000\text{ Hz}$, al multiplicarla por otro coseno con una frecuencia también de $f_c = 8000\text{ Hz}$, el tono agudo se traslada a los $16000\text{ Hz}$. Dado que el espectro $S(\omega)$ está compuesto por dos copias del espectro de la voz desplazadas en $\pm f_c$, multiplicar nuevamente por un coseno en el dominio del tiempo equivale a convolucionar dicho espectro con dos deltas de Dirac ubicadas en $\pm f_c$. Esta convolución genera nuevas copias de la señal espectral que se superponen parcialmente en el origen, sumando sus amplitudes y devolviendo el espectro de la voz a su posición original en banda base. Por lo tanto, para recuperar la señal original de forma aproximada, es necesario utilizar un filtro pasabajos. Sabiendo que las frecuencias útiles de la voz humana se concentran en su mayoría en el rango de $0$ a $4000\text{ Hz}$ y que la componente no deseada de alta frecuencia ahora se encuentra centrada en $2f_c = 16000\text{ Hz}$, se debe elegir una frecuencia de corte en un punto intermedio seguro. Para rescatar únicamente el audio de voz y eliminar por completo las copias espectrales superiores, el valor de corte del filtro pasabajos debe situarse típicamente entre los $4000\text{ Hz}$ y los $8000\text{ Hz}$.
+
+En este caso tomaremos un valor intermedio como frecuencia de corte, por lo que elegiremos $6000\text{ Hz}$. En cuanto a la amplitud del filtro pasabajos, elegiremos una ganancia de $2/\mu$. Al multiplicar la señal modulada inicial $s(t)$ por la señal portadora $p(t) = \cos(2\pi f_c t)$ en el dominio del tiempo, provoca que sus respectivos espectros se convolucionan en el dominio de la frecuencia, operación que introduce un factor constante de $1/2\pi$. Por su parte, la transformada de Fourier del coseno no genera impulsos de amplitud unitaria, sino deltas de altura $\pi$. Cuando se aplica la propiedad de multiplicación para obtener la señal resultante $V(\omega) = \frac{1}{2\pi} [S(\omega) * P(\omega)]$, el factor $\pi$ proveniente de los impulsos de la portadora se simplifica matemáticamente con el divisor $2\pi$ propio de la propiedad. Esta cancelación produce un factor escalar neto de $1/2$ que termina afectando a toda la convolución resultante. Este factor de $1/2$ afecta directamente a la amplitud del espectro en banda base. Dado que el término original de información era $\mu M(\omega)$, al ser trasladado al origen por la convolución y multiplicado por el factor $1/2$ derivado de la propiedad, la amplitud final de la voz en $V(\omega)$ es $\mu / 2$. Por lo tanto, la ganancia que debe aplicar el filtro pasabajos para restaurar la señal a su nivel analógico original de $1$ no es simplemente deshacer $\mu$. El filtro debe compensar la atenuación total, y por ello su ganancia debe ser exactamente $2 / \mu$.
+
+Si ahora aplicamos el filtro pasabajos a la señal intermedia $v(t)$, obtenemos la señal recuperada $\hat{m}(t)$. Al generar el archivo de audio correspondiente a esta señal, podemos realizar una comparación auditiva directa con el mensaje original $m(t)$. Tras escuchar el resultado de todo el proceso de modulación y demodulación, se percibe que el audio de la voz original resulta un tanto más nítido. Por su parte, la señal recuperada $\hat{m}(t)$ suena un poco más saturada en comparación con la grabación original.\\ 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_phi_0.png}
+        \caption{$\varphi = 0^\circ$.}
+        \label{fig:phi_0}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_phi_60.png}
+        \caption{$\varphi = 60^\circ$.}
+        \label{fig:phi_60}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{espectrograma_phi_90.png}
+        \caption{$\varphi = 90^\circ$.}
+        \label{fig:phi_90}
+    \end{subfigure}
+    \caption{Espectrogramas de la señal recuperada para distintos desfases $\varphi$ de la portadora local.}
+    \label{fig:phi}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        Desfase $\varphi$ & $0^\circ$ & $60^\circ$ & $90^\circ$ \\ \hline
+        Valor máximo absoluto & $0{,}9967$ & $0{,}4983$ & $0{,}0004$ \\ \hline
+    \end{tabular}
+    \caption{Valor máximo absoluto de la señal recuperada según el desfase $\varphi$.}
+    \label{tab:phi}
+\end{table}
+
+
+
+\textbf{¿Cómo es el espectro de v(t)? Justificar analíticamente dónde queda ubicado el contenido de la voz.}\\
+
+Para hallar el espectro de $v(t)$ vamos a utilizar las propiedades de la transformada de Fourier. Como la señal que queremos demodular es:
+
+$$v(t)=s(t)cos(2\pi f_c t) $$
+\\
+Y la señal modulada $s(t)$ se expresa como:
+
+$$s(t)=[1+\mu m(t)]cos(2\pi f_c t)$$
+
+Podemos reescribir a $v(t)$ de forma tal que nos queden todos términos sumando, de cuales ya conozcamos sus espectros. Gracias a desarrollos anteriores y a la identidad trigonométrica $\cos^2(\theta) = \frac{1}{2} + \frac{1}{2}\cos(2\theta)$ , obtenemos la transformada de v(t) para $f_c=8 kHZ$ y $\mu=0,8$:
+
+$$ V(\omega) = \pi \delta(\omega) + 0{,}4 M(\omega) + \frac{\pi}{2} \left[ \delta(\omega - 2\pi \cdot 16000) + \delta(\omega + 2\pi \cdot 16000) \right] + 0{,}2 \left[ M(\omega - 2\pi \cdot 16000) + M(\omega + 2\pi \cdot 16000) \right] $$
+
+Donde $M(\omega)$ es la trasnformada de Fourier del audio grabado, la cual tiene un ancho de banda que llamaremos $B$. Como la transforamda $M(\omega)$ contiene toda la información necesaria para representar a $m(t)$, observando la expresión obtenida para $v(t)$ podemos notar que existen 3 copias de $M(\omega)$, una centrada en $\omega=0$ y las otras dos en $\omega=2\pi 16 kHz$ y $\omega=-2\pi 16 kHz$. Como dijimos que la transformada representa completamente al audio grabado, el cual tiene un ancho de banda $B$, podemos decir que el contenido del audio queda ubicado en 3 bandas de frecuencias distintas:
+\begin{itemize}
+    \item $[-B, B]$
+    
+    \item $[16\text{ kHz} - B, 16\text{ kHz} + B]$
+    
+    \item $[-16\text{ kHz} - B, -16\text{ kHz} + B]$
+\end{itemize}
+\\
+\textbf{¿Se escucha alguna diferencia entre v(t) y m(t)? ¿Y en el espectrograma?}
+\\
+\\
+En el audio v(t) se puede escuchar un pitido constante de una frecuencia alta para el oído humano, pero que todavía resulta escuchable. Esto se debe a que al multiplicar por un coseno de frecuencia $f_c$ a la señal modulada $s(t)$, estamos duplicando la frecuencia de modulación que estaba presente en dicha señal, por lo que el espectro va a tener magnitud diferente de 0 para frecuencias todavía más altas. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{EspectogramaVt.png}
+    \caption{Espectrograma de la señal intermedia $v(t)$ posterior a la remodulación. Se observa el contenido de voz recuperado en banda base ($0\text{ Hz}$) y la réplica modulada junto al tono en $2f_c = 16\text{ kHz}$.}
+    \label{fig:espectrograma_vt}
+\end{figure}
+Si comparamos los espectrogramas de las Figuras ($m(t)$) y 22($v(t)$), podemos notar la réplica introducida por la demodulación como una franja de alta intensidad en 16 kHz en el espectrograma de la señal $v(t)$, junto con una franja horizontal continua (0 Hz), también de alta potencia debido al término de continua de la demodulación.
+
+
+
+\textbf{¿Qué parte del espectro de v(t) debe conservarse y qué parte debe eliminarse? ¿Qué tipo de sistema realiza esa operación?}
+\\
+\\
+La parte del espectro que resulta fundamental para poder recuperar el audio original es la copia de $M(\omega)$ presente en $V(\omega)$, la cual se ubica en la banda principal $[-B , B]$. Las copias de $M(\omega)$ restantes, centradas en $\pm 16$ kHz, deben ser filtradas mediante un Filtro Pasa Bajos, el cual corresponde al bloque faltante en el diagrama en bloques del demodulador.
+\\\\
+
+\textbf{¿Cómo depende el valor medido de $\phi$? Justificar analíticamente. ¿Qué consecuencia tiene esto para un receptor que no conoce la fase de la portadora?}
+\\
+\\
+Al multiplicar la señal modulada $s(t) = [1 + \mu m(t)] \cos(2\pi f_c t)$ por la portadora local desfasada $\cos(2\pi f_c t + \phi)$, la señal intermedia $v(t)$ resulta:
+$$v(t) = [1 + \mu m(t)] \cos(2\pi f_c t) \cos(2\pi f_c t + \phi)$$
+Aplicando la identidad trigonométrica $\cos(A)\cos(B) = \frac{1}{2} [\cos(A - B) + \cos(A + B)]$, donde $A = 2\pi f_c t$ y $B = 2\pi f_c t + \phi$:
+$$v(t) = \frac{1}{2} [1 + \mu m(t)] \cos(\phi) + \frac{1}{2} [1 + \mu m(t)] \cos(4\pi f_c t + \phi)$$
+Al hacer pasar $v(t)$ por el filtro paso bajo (segundo bloque), la componente de alta frecuencia en $2f_c = 16\text{ kHz}$ se elimina, obteniendo la señal demodulada $\hat{m}(t)$:
+$$\hat{m}(t) = \frac{1}{2} \cos(\phi) \left[1 + \mu m(t)\right]$$
+
+Si analizamos el comportamiento de $\hat{m}(t)$ para los siguientes valores de phi:
+
+\begin{itemize}
+    \item $\phi=0^\circ : cos(0^\circ)=1 \implies \hat{m}(t)=\frac{1}{2}[1+\mu m(t)]$ / La señal al demodularse se recupera con su amplitud maxima.
+    
+    \item $\phi=60^\circ : cos(0^\circ)=\frac{1}{2} \implies \hat{m}(t)=\frac{1}{4}[1+\mu m(t)]$ / La señal se va a recuperar con la mitad de su magnitud inicial.
+
+    \item $\phi=90^\circ : cos(90^\circ)=0 \implies \hat{m}(t)=0$ / La señal se anula completamente.
+    
+\end{itemize}
+
+Este comportamiento aplica para el caso ideal, en donde el filtro pasabajos corta perfectamente en la frecuencia de corte que lo caracteriza, ya que si analizamos el espectrograma de la señal en donde $\phi = 90^\circ$, podemos ver como por debajo de los 7 kHz no se filtra ninguna componente de frecuencia pero sí pasan algunas componentes de valores más altos. Esto se debe a que el filtro pasabajos utilizado computacionalmente está lejos de ser un filtro ideal, por lo que es esperable que se filtren algunas componentes frecuenciales por encima de la frecuencia de corte, por lo que los valores máximos absolutos de la señal demodulada pueden no seguir la tendencia del caso ideal.
+\\\\
+En caso de que un receptor no se encuentre en fase con la portadora de la modulación AM, se van a ver afectadas las amplitudes que capte a lo largo del tiempo, donde el caso extremo se da cuando estén desfasados en 90^\circ, donde no va a captar la información del mensaje contenido en la modulación.  
+
+\section{Dos emisoras en un mismo archivo}
+
+Los audios $m_1(t)$ y $m_2 (t)$ fueron grabados en Audacity en dos canales monoaurales distintos para luego ser modulados y combinados de la siguiente manera para generar la señal $w(t)$:
+
+$$w(t)=0,25\left[(1+\mu m_1(t))\cos(2\pi f_1t)+(1+\mu m_2(t))\cos(2\pi f_2t)\right] $$
+
+Donde $f_1=8\,\text{kHz}$, $f_2=12\,\text{kHz}$ y $\mu=0,8$, obteniendo el siguiente espectrograma:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{espectrograma w(t).png}
+    \caption{Espectrograma de la señal $w(t)$.}
+    \label{fig:espectrograma_wt}
+\end{figure}
+
+En el cual se pueden ver claramente las portadoras de  $f_1=8\,\text{kHz}$ y $f_2=12\,\text{kHz}$ como dos franjas de esos valores constantes en el tiempo.
+\\\\
+Ahora, para recuperar los audios en $w(t)$, vamos a importar el archivo .WAV al Audacity y le vamos a aplicar el proceso de demodulación del Ejercicio 3.\\
+Para poder recuperar a $m_1(t)$ debemos modular a $w(t)$ con un coseno de la misma frecuencia con la que fue modulado el audio original, la cual es $f_1=8\,\text{kHz}$, y luego aplicarle un filtro pasa bajos con una frecuencia de corte que deje pasar la banda principal y elimine los espectros duplicados. Como ambos audios grabados contienen voces humanas, es plausible para esta análisis modificar la frecuencia de corte del filtro a un valor aproximado de 4 kHz. Para la señal $m_2(t)$ aplicamos el mismo procedimiento pero utilizando la frecuencia de modulación correspondiente, $f_2=12\,\text{kHz}$.
+\\
+
+\textbf{¿Se recupera cada audio limpio? Describir lo que se escucha además del audio buscado.}
+\\
+
+Los audios no se recuperan limpiamente, durante la duración de cada uno de ellos, se escucha un pitido agudo que parece tener la misma frecuencia en ambos audios. Además de eso, el audio se escucha menos nítido y, si se presta atención, se nota la existencia superposición entre ambas pistas de audio.
+\\
+
+\textbf{Observando el espectrograma de w(t), ¿Qué rango de frecuencias ocupa cada emisora? ¿Hay
+alguna región compartida?}
+\\\\
+
+Al tratarse de archivos de audio, normalmente el ancho de banda $B$ que ocupa un micrófono común es aproximadamente 4 kHZ. Cada portadora ocupa un rango de frecuencias tal que $[f_c - B , fc + B]$, por lo que la portadora de frecuencia $f_1$ ocupa la banda  $[4\ \text{kHz}, 12\ \text{kHz}]$ mientras que la otra $[8\ \text{kHz}, 16\ \text{kHz}]$.\\
+Como las portadoras están en $f_1=8\,\text{kHz}$ y en $f_2=12\,\text{kHz}$ y la distancia entre ellas se aproxima al ancho de banda que ocupa cada audio, existe una franja de superposición en el medio de las dos frecuencias portadoras, la cual se extiende desde los 8 kHz hasta los 12 kHz.
+ \\\\
+ \textbf{¿Qué debe cumplir cada audio antes de ser modulado para que las emisoras no se interfieran?}
+ \\\\
+Al modular un audio con ancho de banda $B$, la señal resultante de esa modulación tiene un ancho de banda total de $2B$ debido a la convolución en frecuencia con las deltas provenientes de transformar el coseno modulador, las cuales están ubicadas en las frecuencias $f_c$ y $-f_c$. Si queremos garantizar que no se filtren componentes espectrales de un audio a otro, es escencial limitar el ancho de banda de cada señal antes de realizar la modulación, ya que la resolución espectral entre las portadoras debe ser mayor al ancho de banda de las señales que deseemos modular. Recordando que las señales a modular tienen un ancho de banda igual a $2B$, obtenemos la siguiente expresión:
+
+$$B \leq \frac{\Delta f}{2} $$
+
+
+\textbf{¿Qué procesamiento previo a la modulación permite solucionar el problema? ¿Debe modificarse además el filtro del demodulador?}
+\\
+
+El procesamiento previo a la modulación para evitar el problema se trata de un filtrado para limitar la banda de las señales a modular mediante un filtro pasabajo con una frecuencia de corte igual al ancho de banda que cumpla con la limitación $B \leq \frac{\Delta f}{2}$.\\
+Una vez nos aseguremos que las bandas al rededor de las portadoras no se van a superponer, también debemos modificar el filtro pasabajos presente en el demodulador para que su frecuencia de corte coincida con el ancho de banda con el cual limitamos a las señales de entrada.
+
+Con esta información, para recupear ambos audios limpios debemos modificar el sistema modulador agregando un filtro pasa bajos para limitar la banda de las señales a modular y, además, el filtro pasabajos presente en módulo del demodulador tiene que tener una frecuencia de corte igual a el ancho de banda resultante de las señales entrantes ya filtradas.\\
+Haciendo esto en el Audacity con las funciones de efectos y la consola de los comandos de Nyquist, los audios recuperados presentan más claridad y las componentes frecuenciales que no pertenecen a ellos prácticamente desaparecen, dejando señales mucho mejor procesadas y escuchables.
+
+\section{Recepción de un archivo desconocido}
+
+\textbf{Gráfico del espectrograma de emisoras.wav}
+\\
+
+A continuación, se presenta el gráfico del espectrograma del archivo adjunto por la cátedra. Lo llamaremos $e(t)$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.2\textwidth]{Espectrograma emisoras.png}
+    \caption{Espectrograma de la señal $e(t)$.}
+    \label{fig:espectrograma2_wt}
+\end{figure}
+
+Para realizar este espectrograma, debimos ajustar ciertos parámetros dentro del código, el tamaño de la ventana ($nperseg$), el solapamiento ($noverlap$) y la forma que va a tener la ventana ($hann$). A continuación se detalla la justificación para la elección de cada uno de ellos:
+\\
+
+\textbf{Tamaño de la ventana:}
+\\
+Para la elección del tamaño de la ventana, nos vemos ante un problema, tenemos que encontrar un número de muestras $n$ tal que el tamaño de la ventana nos permita tener una precisión temporal considerable y una buena resolución frecuencial. Esto es un problema porque al agrandar la ventana, en frecuencia se achica el lóbulo principal de la Sinc, causando una mayor precisión en frecuencia, pero una disminución de precisión temporal, ya que estamos calculando con la FFT un único espectro para un valor muy grande de muestras. Por ejemplo, si tuvieramos una cantidad de muestras $N$ muy grande que abarcara medio segundo de audio, el algoritmo de la FFT calcularía un único espectro para ese bloque entero. Esto significa que si una emisora enciende su transmisión apenas en los últimos 50 ms de la ventana, la FFT promediará esa última ráfaga de energía, distribuyéndola sobre todo el medio segundo analizado, provocando que en el espectrograma la señal comience mucho antes de su instante de inicio temporal real.
+\\
+
+\textbf{Forma de la ventana:}
+\\
+Es importante aclarar la forma de la ventana porque si simplemente pusieramos una ventana rectangular, las discontinuidades de esa ventana agregarían altas frecuencias en el espectrograma de la señal. Para esto, la función de Hann aplica una curva en forma de campana, manteniendo la ganancia en el centro del bloque pero multiplicando los extremos más suavemente hasta llevarlos a cero, eliminando así el salto abrupto sin modificar la cantidad total de muestras analizadas.
+\\
+
+\textbf{Solapamiento:}
+\\
+Para compensar el efecto de la ventana de Hann, que atenúa las muestras de los extremos casi a cero, es necesario utilizar el solapamiento. Si no solapáramos las ventanas, perderíamos gran parte de la energía y de la información transitoria que ocurre justo en las uniones de los bloques. Al superponerlos (por ejemplo, en un 75 \%), garantizamos que el fragmento de audio que fue atenuado en el borde de una ventana sea analizado nuevamente cayendo en el centro de la ventana siguiente, donde la ganancia es máxima. Además, esto obliga al algoritmo a avanzar en saltos más cortos (menor cantidad de muestras), calculando una mayor cantidad de espectros por segundo. Esto aumenta significativamente la densidad de puntos en el eje temporal del gráfico, logrando que los instantes de inicio y corte de transmisión se vean como trazos continuos y precisos en lugar de bloques pixelados.
+\\
+\\
+
+\textbf{Determinación de cantidad de emisoras y análisis de portadoras}
+\\
+
+Observando el espectrograma, podemos ver que tenemos cuatro señales portadoras, es decir, tenemos cuatro emisoras distintas que han sido moduladas con cuatro cosenos de diferentes frecuencias. Por sobre estos cosenos se montan las señales particulares de cada audio.
+\\
+
+Las señales portadoras son de $9\;kHz$, $17\;kHz$, $26\;kHz$ y $38\;kHz$. A continuación se detalla la fase y ancho de banda de cada audio que acompaña a cada portadora.
+\\
+
+Las portadoras identificadas, con su fase, ancho de banda aproximado e intervalo de transmisión, son:
+\begin{itemize}
+    \item \textbf{$9$ kHz:} fase de $0^\circ$, ancho de banda de $\approx 9$ kHz, transmite de $t=1$ s a $t=20$ s.
+    \item \textbf{$17$ kHz:} fase de $45^\circ$, ancho de banda de $\approx 6$ kHz, transmite de $t=0$ s a $t=15$ s.
+    \item \textbf{$26$ kHz:} fase de $90^\circ$, ancho de banda de $\approx 8$ kHz, transmite de $t=5$ s a $t=25$ s.
+    \item \textbf{$38$ kHz:} fase de $135^\circ$, ancho de banda de $\approx 9$ kHz, transmite de $t\approx10{,}5$ s a $t=16$ s.
+\end{itemize}
+
+\textbf{Proceso de demodulación}
+\\
+
+Al demodular estas señales, nos encontramos con que al querer hacerlo con el Audacity, si utilizabamos el \textbf{nyquist prompt} que utilizamos anteriormente en la demodulación del inciso 4, para algunas señales obteniamos puramente ruido.
+
+Esto se debe a que el oscilador con el que trabaja Audacity para efectuar la demodulación no es un coseno, sino un seno (usando la función $osc$), y al desfasarse de la señal que queremos demodular se produce una interferencia destructiva.
+
+Para evitar esto, cambiamos el nyquist prompt a lo siguiente:
+
+$$(mult track\;(osc\;(hz-to-step\;9000)\;1\;sine-table \;\phi))$$
+
+Siendo $\phi$ el desfasaje correspondiente para que el seno del Audacity se alinee en fase con cada una de las portadoras. Es decir: $\phi=fase_{portadora}+90\;^\circ$.
+
+Luego de ejecutar esto último, efectuamos un filtro pasabajos al igual que en el inciso 4. Siendo la frecuencia utilizada en Audacity para este filtro la mitad del ancho de banda de cada señal, aunque cabe aclarar que para algunas filtramos con una frecuencia un poco más baja, para matar aún más el ruido. Nuestro criterio para hacer esto último fue principalmente que las altas frecuencias no afectan demasiado la definición de la voz humana, aunque sí es más notorio en por ejemplo archivos .wav con música.
+\\
+
+Posteriormente, simplemente normalizamos la señal para que tenga un volumen correctamente audible.
+\\
+
+Descripción del audio de cada portadora:
+\begin{itemize}
+
+    \item \textbf{$9$ kHz:} se escucha la canción ``Never Gonna Give You Up'' de Rick Astley.
+    \item \textbf{$17$ kHz:} se escucha el relato del famoso gol errado del Ogro Fabbiani en 2008.
+    \item \textbf{$26$ kHz:} contiene una canción del cantautor cubano Pitbull.
+    \item \textbf{$38$ kHz:} contiene un audio de prueba grabado para este trabajo práctico.
+\end{itemize}
+
+\textbf{¿Cómo puede determinarse la fase de cada portadora?}
+
+Si cada portadora es de la forma: 
+
+$$x(t) = A \cos(2\pi f_c t + \phi)$$
+
+Al aplicarle la Transformada de Fourier, se obtiene una distribución de valores en el dominio de la frecuencia, donde cada componente frecuencial se representa estrictamente como un número complejo de la forma $a + jb$.
+
+Por ende, para hallar la fase debemos aplicar:
+
+$$\phi = \arctan\left(\frac{b}{a}\right)$$
+
+\textbf{¿Qué ocurre si se la ignora?}
+
+Como ya fue aclarado previamente, al querer realizar la demodulación, podría producirse una interferencia destructiva al estar desfasada la señal respecto al oscilador que utiliza Audacity.
+
+\section{Modulación en frecuencia}
+
+Se pide por enunciado generar la señal $m(t)=\cos(2\pi f_{m}t)$ con $f_{m}=1$ Hz,
+y modularla en frecuencia con una portadora de $f_{c}=20$ Hz y una desviación de
+frecuencia $\Delta f=10$ Hz, durante 2 segundos. Como $\max|m(t)|=1$, resulta
+$k_f=\Delta f=10$ Hz, por lo que la frecuencia instantánea
+$f_i(t)=f_c+k_f\,m(t)$ oscila entre $10$ Hz y $30$ Hz. La señal FM se generó
+según la ecuación~(6) del enunciado, aproximando la integral del mensaje con una
+suma acumulada (ecuación~(7)), con una frecuencia de muestreo de $1000$ Hz.
+En la Figura~\ref{fig:fm_ej1} se la muestra superpuesta con el mensaje.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            temporal, width=0.95\textwidth, height=5cm, samples=1200,
+            xmin=0, xmax=2, domain=0:2, xtick={0,0.5,...,2},
+            ymin=-1.3, ymax=1.3,
+            legend style={at={(0.5,1.05)}, anchor=south, legend columns=-1,
+                          font=\small, draw=black!20},
+        ]
+        \addplot[blue, thick, no marks] {cos(2*pi*20*x + 10*sin(2*pi*x))};
+        \addlegendentry{$s(t)$ (FM)}
+
+        \addplot[red, dashed, thick, no marks] {cos(2*pi*x)};
+        \addlegendentry{$m(t)$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Señal FM con $f_c=20$ Hz, $f_m=1$ Hz y $\Delta f=10$ Hz, superpuesta con el mensaje $m(t)$.}
+    \label{fig:fm_ej1}
+\end{figure}
+
+Si la comparamos con la señal del Ejercicio 5 del TPE1, modulada en AM, vemos que en aquella la amplitud varía siguiendo al mensaje (su envolvente), mientras que la frecuencia de las oscilaciones se mantiene constante. En cambio, en la señal FM de la Figura~\ref{fig:fm_ej1} la amplitud es constante y lo que varía es la frecuencia: en las zonas donde el mensaje $m(t)$ toma valores altos las oscilaciones son más rápidas, por lo que la señal se ve más comprimida, y donde toma valores bajos son más lentas.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm2_espectrograma.png}
+        \caption{$f_m = 2\text{ Hz}$}
+        \label{fig:ej1_s1_esp_fm2}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm100_espectrograma.png}
+        \caption{$f_m = 100\text{ Hz}$ }
+        \label{fig:ej1_s1_esp_fm100}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm500_espectrograma.png}
+        \caption{$f_m = 500\text{ Hz}$ }
+        \label{fig:ej1_s1_esp_fm500}
+    \end{subfigure}
+    \caption{Espectrogramas de la señal FM ($f_c = 1\text{ kHz}$) para la Serie 1 ($\Delta f = 300\text{ Hz}$ constante) al variar la frecuencia moduladora $f_m$.}
+    \label{fig:ej1_s1_espectrogramas}
+\end{figure}
+
+%%FFTS serie 1
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm2_zoom_banda.png}
+        \caption{$f_m = 2\text{ Hz}$ }
+        \label{fig:ej1_s1_fft_fm2}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm100_fft.png}
+        \caption{$f_m = 100\text{ Hz}$}
+        \label{fig:ej1_s1_fft_fm100}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie1_df300_fm500_fft.png}
+        \caption{$f_m = 500\text{ Hz}$ }
+        \label{fig:ej1_s1_fft_fm500}
+    \end{subfigure}
+    \caption{Espectros de magnitud (FFT) de la señal FM ($f_c = 1\text{ kHz}$) para la Serie 1 ($\Delta f = 300\text{ Hz}$ constante) al variar la frecuencia moduladora $f_m$.}
+    \label{fig:ej1_s1_ffts}
+\end{figure}
+
+A partir de las Figuras~\ref{fig:ej1_s1_espectrogramas} y~\ref{fig:ej1_s1_ffts}, correspondientes a los espectrogramas y las FFT de la Serie 1 respectivamente, se analizará de forma individual cómo varían estas representaciones al modificar $f_{m}$. Asimismo, se realizará un análisis auditivo de los archivos \texttt{.wav} generados para cada señal de la serie.
+\begin{itemize}
+    \item \textbf{\boldmath$f_m = 2\text{ Hz}$:} En su espectrograma se observa una variación temporal sinusoidal entre $700\text{ Hz}$ y $1300\text{ Hz}$, lo cual resulta consistente con una desviación de $\Delta f = 300\text{ Hz}$ respecto de la portadora $f_c = 1000\text{ Hz}$. Por su parte, la FFT muestra una banda de frecuencias concentrada aproximadamente entre $700\text{ Hz}$ y $1300\text{ Hz}$, compuesta por líneas discretas espaciadas cada $2\text{ Hz}$, cuyas amplitudes son mayores en los extremos y disminuyen hacia el centro en $1000\text{ Hz}$. Finalmente, a nivel auditivo, el audio generado se percibe como un sonido oscilante similar al de una sirena.
+    \item \textbf{\boldmath$f_m = 100\text{ Hz}$:} En el espectrograma correspondiente a esta frecuencia deja de observarse una forma sinusoidal y pasan a distinguirse líneas horizontales de frecuencia constante a lo largo del tiempo, cuya intensidad disminuye a medida que se alejan de los $1000\text{ Hz}$. Su FFT muestra bandas discretas espaciadas cada $100\text{ Hz}$ con una envolvente curva que se asemeja a dos picos superpuestos. En cuanto al audio generado, desaparece el carácter ondulatorio tipo sirena y se percibe un sonido más plano; si bien no es un tono puro, la combinación de tonos produce una sensación estacionaria similar a la de ciertas bocinas de vehículos no convencionales.
+    \item \textbf{\boldmath$f_m = 500\text{ Hz}$:} El espectrograma presenta una estructura similar a la del caso de $100\text{ Hz}$, con líneas horizontales constantes a lo largo del tiempo, pero más espaciadas en frecuencia, con una separación de $500\text{ Hz}$ entre sí. En la FFT también se observa este espaciado de $500\text{ Hz}$, destacándose un pico principal en $1000\text{ Hz}$, donde se concentra la mayor parte de la energía, seguido de líneas simétricas en $500\text{ Hz}$ y $1500\text{ Hz}$. Este patrón se repite cada $500\text{ Hz}$, con amplitudes que disminuyen a medida que se alejan de los $1000\text{ Hz}$. Respecto al audio, vuelve a percibirse un sonido plano similar al obtenido para $f_m = 100\text{ Hz}$, aunque con un tono más agudo.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df30_espectrograma.png}
+        \caption{$\Delta f = 30\text{ Hz}$}
+        \label{fig:ej1_s2_esp_df30}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df100_espectrograma.png}
+        \caption{$\Delta f = 100\text{ Hz}$}
+        \label{fig:ej1_s2_esp_df100}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df600_espectrograma.png}
+        \caption{$\Delta f = 600\text{ Hz}$}
+        \label{fig:ej1_s2_esp_df600}
+    \end{subfigure}
+    \caption{Espectrogramas de la señal FM ($f_c = 1\text{ kHz}$) para la Serie 2 ($f_m = 100\text{ Hz}$ constante) al variar la desviación de frecuencia $\Delta f$.}
+    \label{fig:ej1_s2_espectrogramas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df30_fft.png}
+        \caption{$\Delta f = 30\text{ Hz}$ }
+        \label{fig:ej1_s2_fft_df30}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df100_fft.png}
+        \caption{$\Delta f = 100\text{ Hz}$ }
+        \label{fig:ej1_s2_fft_df100}
+    \end{subfigure}
+
+    \medskip
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{ej1_item2_serie2_fm100_df600_fft.png}
+        \caption{$\Delta f = 600\text{ Hz}$ }
+        \label{fig:ej1_s2_fft_df600}
+    \end{subfigure}
+    \caption{Espectros de magnitud (FFT) de la señal FM ($f_c = 1\text{ kHz}$) para la Serie 2 ($f_m = 100\text{ Hz}$ constante) al variar la desviación de frecuencia $\Delta f$.}
+    \label{fig:ej1_s2_ffts}
+\end{figure}
+
+A partir de las Figuras~\ref{fig:ej1_s2_espectrogramas} y~\ref{fig:ej1_s2_ffts}, correspondientes a los espectrogramas y las FFT de la Serie 2 respectivamente, se procederá a realizar el mismo análisis que en la Serie 1 pero ahora variando el valor de $\Delta f$.
+\begin{itemize}
+    \item \textbf{\boldmath$\Delta f = 30\text{ Hz}$:} En el espectrograma se observa una línea horizontal muy brillante en $1000$ Hz, acompañada de líneas más tenues en $900$ y $1100$ Hz. Este patrón se repite con una separación de $100$ Hz, y las líneas pierden brillo hasta desaparecer. La FFT muestra un pico central de gran amplitud en $1000$ Hz, seguido de picos de menor amplitud en $900$ y $1100$ Hz, y los picos simétricos siguientes son prácticamente nulos. En cuanto al sonido, se escucha un tono continuo y constante, similar al tono de espera de un teléfono de línea.
+    \item \textbf{\boldmath$\Delta f = 100\text{ Hz}$:} En este espectrograma siguen apareciendo líneas horizontales, pero la franja visible se ensancha y abarca un rango de frecuencias mayor antes de atenuarse por completo. Las líneas continúan espaciadas $100$ Hz, igual que en el caso anterior. En la FFT, la portadora de $1000$ Hz sigue siendo la componente de mayor amplitud, pero a diferencia del caso anterior la atenuación es más suave, recién a partir de la cuarta línea a cada lado de la portadora los valores son prácticamente nulos. El audio vuelve a sonar como un tono de teléfono, aunque con un timbre algo más grave y más amplio.
+    \item \textbf{\boldmath$\Delta f = 600\text{ Hz}$:} En este espectrograma se siguen viendo las mismas líneas horizontales, pero todavía más anchas que en los casos anteriores, por lo que abarcan un rango de frecuencias aún mayor. En la FFT, la energía deja de concentrarse en su mayoría en $1000$ Hz y pasa a estar mucho más dispersa, con múltiples picos y máximos alrededor de $500$ y $1500$ Hz, lo que amplía mucho el ancho de banda respecto de los casos anteriores. El audio sigue sonando similar a los anteriores, pero ahora con un timbre más grave, parecido al de una bocina electrónica.
+\end{itemize}
+
+\textbf{¿Por qué con $f_m$ chico se escucha una sirena y con $f_m$ grande se escucha un sonido distinto? Relacionar con el espectro.}
+
+
+Cuando $f_m$ es muy baja ($2\text{ Hz}$), las componentes espectrales del audio están tan juntas que el oído no las logra diferenciar por separado, por lo que escuchamos cómo varía la frecuencia instantánea en el tiempo, la cual sigue una forma sinusoidal en el espectrograma correspondiente a $f_m=$ En cambio, cuando $f_m$ es alta ($100\text{ Hz}$ o $500\text{ Hz}$), las componentes están lo bastante separadas como para percibirse como un sonido estacionario con múltiples armónicos.
+
+\textbf{¿Qué parámetro determina la separación entre las componentes del espectro, y cuál el ancho
+total que ocupan?}
+
+Del análisis anterior se observa una relación interesante: el parámetro $f_m$ controla la separación entre las líneas del espectro, mientras que el parámetro $\Delta f$ controla, principalmente, el ancho total que ocupan.\\
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%ACÁ VA EL ITEM 3
+
+ \begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{EspectrogramaFM_1k.png}
+        \caption{$k_f = 1\text{ kHz}$.}
+        \label{fig:ej1_voz_fm_1k}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{EspectrogramaFM_5k.png}
+        \caption{$k_f = 5\text{ kHz}$.}
+        \label{fig:ej1_voz_fm_5k}
+    \end{subfigure}
+    \caption{Espectrogramas de la señal de voz modulada en FM con portadora $f_c = 12\text{ kHz}$ para distintos valores de sensibilidad de frecuencia $k_f$.}
+    \label{fig:ej1_voz_fm}
+\end{figure}
+
+Al analizar los gráficos de la modulación FM de $m(t)$ para los distintos valores de $k_f$, se observan diferencias claras. Para $k_f = 1\text{ kHz}$, aparece una línea horizontal muy brillante en $12\text{ kHz}$ alrededor de la cual se distribuye el contenido de la voz, aproximadamente entre $5\text{ kHz}$ y $19\text{ kHz}$ en los tramos más intensos. El ancho espectral varía en el tiempo. Para $k_f = 5\text{ kHz}$, la línea en $12\text{ kHz}$ permanece presente, pero el espectro se ensancha considerablemente, extendiéndose desde cerca de $0\text{ kHz}$ hasta mas $20\text{ kHz}$ en los picos de voz, con una mayor dispersión de la energía.
+
+En la Figura~\ref{fig:ej1_voz_fm} se aprecia que, a diferencia de la señal AM del TPE2 donde el contenido de la voz aparece como dos copias simétricas del espectro del mensaje con un ancho de banda fijo, en FM la energía se distribuye alrededor de $f_c$ sin conservar la estructura espectral original de la voz. Además, el ancho ocupado varía en el tiempo según la amplitud instantánea del mensaje, siendo mayor en los sonidos fuertes y casi nulo en las pausas. Al incrementar $k_f$ de $1$ a $5\text{ kHz}$, el espectro se ensancha notablemente, mientras que en AM el parámetro $\mu$ no altera el ancho de banda. Por último, en ambos casos se distingue una línea en la frecuencia de la portadora, en AM corresponde a la componente portadora siempre presente, mientras que en FM refleja los instantes en los que $m(t)$ es pequeño y la frecuencia instantánea permanece próxima a $f_c$.
+ 
+
+\section{Ancho de banda}
+
+Para una primera estimación del ancho de banda de las señales FM generadas con $k_f = 1\text{kHz}$ y $k_f=5\text{ kHz}$, vamos a analizar los espectrogramas presentes en la Figura 24. El criterio que utilizaremos será tomar el valor máximo y mínimo de frecuencia para el cual se logre diferenciar algún valor de densidad de potencia distinto a los $-100\text{dB/Hz}$ (color violeta oscuro, el cual representa el fondo de ruido de la señal) y luego realizar la resta de estos valores de frecuencia observados para obtener una aproximación del ancho de banda de las señales, donde $\tilde{B}= f_{max} - f_{min}$.
+
+\begin{itemize}
+    \item \textbf{Espectrograma a)}: Al analizar el espectrograma podemos aproximar los valores de frecuencia tal que $f_{max} \approx 18\text{ kHz}$ y $f_{min} \approx 5\text{ kHz}$, por lo que $\tilde{B_a} \approx 13\text{ kHz}$.
+    \item \textbf{Espectrograma b)}: Por último, en este observamos $f_{max} \approx 22\text{ kHz}$ y $f_{min} \approx 1\text{ kHz}$, obteniendo $\tilde{B_b} \approx 21\text{ kHz}$.
+\end{itemize}
+
+Para evaluar si el criterio utilizado resulta en una buena aproximación, podemos comparar los resultados obtenidos utilizando el criterio anterior con los resultados teóricos al aplicar la Regla de Carson en cada caso, la cual realiza una aproximación del ancho de banda de transmisión $B_T$ necesario para la transmisión de una señal FM sin distorsion apreciable, donde el ancho de banda de interés se obtiene relacionando parámetros como la desviación máxima de frecuencia $\Delta f$ y el ancho de banda presente en el mensaje original, $B_m$. Concretamente, esta relación se expresa matemáticamente como:
+
+$$B_T \approx 2(\Delta f_m + B_m) $$
+
+Donde en $B_T$ se encuentra contenida el 98\% de la potencia total de la señal modulada. 
+\\\\
+
+Teniendo en cuenta que el mensaje grabado $m(t)$ es una señal de audio, consideramos que el ancho de banda $B_m \approx 4 kHz$ continuación realizaremos la comparación entre los valores medidos anteriormente y los predecidos teóricamente por la Ley de Carson.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|}
+        \hline
+        Sensibilidad $k_f$ & $1$ kHz & $5$ kHz \\ \hline
+        Ancho de banda estimado & $\tilde{B}_a = 13$ kHz & $\tilde{B}_b = 21$ kHz \\ \hline
+        Regla de Carson ($B_T$) & $10$ kHz & $18$ kHz \\ \hline
+    \end{tabular}
+    \caption{Comparación entre el ancho de banda estimado en los espectrogramas ($\tilde{B}_a$ y $\tilde{B}_b$) y el calculado mediante la regla de Carson $B_T$.}
+    \label{tab:ancho_banda}
+\end{table}
+
+\textbf{¿Se cumple la regla de Carson? ¿A qué se deben las diferencias con lo estimado?}
+
+Los valores estimados no cumplen con la predicción de Ley de Carson. La diferencia entre los anchos de banda estimados por inspección de los espectrogramas y los teóricos se debe al rango de frecuencias sobre el cual se está realizando la aproximación, ya que para obtener los valores de $\tilde{B}_a$ y $\tilde{B}_b$ analizamos todo el rango de frecuencias, mientras que la regla de Carson aproxima el ancho de banda de transmisión que contiene el 98\% de la potencia total de la señal, por lo que ese 2\% restante solo está presente en la primera aproximación que realizamos, coincidiendo con los resultados obtenidos, donde las primeras aproximaciones dieron un ancho de banda mayor.
+
+\textbf{¿Cómo se compara el ancho de banda de estas señales con el de la señal AM del TPE2?}
+
+El ancho de banda de las señales FM es teóricamente infinito, no se encuentra acotado entre dos valores particulares en el espectro, pero la energía de las frecuencias que están por fuera del ancho de banda que predice la regla de Carson se va haciendo cada vez más pequeña, por lo que termina tendiendo a 0. En cambio, en las señales AM, el ancho de banda es igual al doble del ancho de banda del mensaje original.
+
+\section{Demodulación}
+
+Para diseñar un sistema discreto que aproxime una derivada a partir de la ubicación de sus polos y ceros, podemos empezar pensando en las características que deseamos que tenga su transformada Z $H(Z)$. Para esto, primero hay que tener en claro qué representan tanto los polos como los ceros en la transformada:
+
+\begin{itemize}
+    \item \textbf{Polos}: Representan los valores de Z para los cuales la transformada diverge ($H(z) \rightarrow \infty $). Además, los polos delimitan la Región de Convergencia (ROC), por lo que al momento de diseñar un sistema, resultan determinantes para características como la causalidad y la estabilidad del sistema.
+    \item \textbf{Ceros}: Son los valores de z en donde la transformada vale 0 ($H(z)=0$), tienden a atenuar los componentes frecuenciales cercanas a su ángulo. Si el sistema resulta estable y  cuenta con un cero para algún z tal que $|z|=1$,  la respuesta en frecuencia $H(e^{jw})$ (la cual equivale a evaluar la transformada $H(z)\ / \ |z|=1$) anulará la componente frecuencial correspondiente a la posición del cero.
+\end{itemize}
+
+Teniendo en cuenta esto y considerando que un ssitema derivador anularía la continua, podemos deducir que la transformada Z de nuestro sistema necesita ser estable para admitir Transformada de Fourier y tener un cero en algún valor de z que se traduzca en anular el módulo de la respuesta en frecuencia ($|H(e^{jw})|=0$) para el valor correspondiente a la frecuencia cero ($z=e^{j0}=1$).
+\\
+Con esta información, sabemos que para anular la continua $H(z)$ necesita un cero en 1, por lo que su numerador sería $z-1$, entonces nos restaría definir el denominador de forma tal que el polo que elijamos determine una ROC que contenga al cículo unitario del plano complejo. La estabilidad la lograríamos con una ROC que cumpla que $|z|>p$ donde $p$ es un polo el cual debe cumplir que $|p|<1$ para contener el círculo unitario. Esto significa que técnicamente podríamos elegir entre cualquiera de esos infinitos puntos de $z$ para lograr un derivador, pero tenemos que tener en cuenta que cualquier polo distinto de 0 se traduce en una realimentación al sistema, la cual nos haría obtener un sistema que cumple con las características deseadas pero el mismo tendría una Respuesta al Impulso Infinita (IIR), complicando de más al sistema, por lo que el polo que más nos conviene elegir es $z=0$.\\
+Con todas estas consideraciones, la transformada Z que describe al sistema con las propiedades y características que deseamos es:
+\\\\
+
+$$H(z)=\frac{z-1}{z} $$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{DiagramaPyZ.png}
+    \caption{Diagrama de polos y ceros en el plano $z$ para el sistema $H(z) = \frac{z - 1}{z}$.}
+    \label{fig:diagrama_pz}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{RtaFrec_VS_Ideal.png}
+    \caption{Comparación de la respuesta en frecuencia (magnitud y fase) entre el derivador diseñado y el derivador ideal.}
+    \label{fig:rta_frec_ideal}
+\end{figure}
+
+\\\\
+
+La respuesta en frecuencia del sistema diseñado se obtiene evaluando $z=e^{jw}$ en la transformada $H(z)=1-z^{-1}$, mientras que la respuesta en frecuencia de un derivador ideal es $H(e^{jw})=jw$.
+\\
+En Figura 26 podemos ver como las magnitudes de ambos valen prácticamente lo mismo hasta $\omega=\frac{\pi}{4}$, donde el derivador ideal conserva un comportamiento lineal para todo el espectro, mientras que el módulo de la aproximación comienza a crecer más lentamente a partir de ese punto, deteniéndose en $\omega=\pi$. Para la fase, el derivador ideal mantiene una fase constante mientras que la aproximación disminuye su fase linealmente hacia frecuencias más altas. 
+\\
+Que la magnitud del derivador diseñado crezca más lento a frecuencias más altas puede presentar una ventaja si lo contrastamos con el ideal, ya que el ideal puede amplificar más el ruido de alta frecuencia. Mientras que una fase constante en el ideal no retrasa ninguna muestra con respecto a la otra, problema que sí está presente en el derivador aproximado por su fase decreciente. A continuación se muestran los espectrogramas correspondientes a la salida del derivador para las dos señales FM del punto anterior.
+
+ \begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{EspectrogramaU(t)_kf1.png}
+        \caption{Señal $u(t)$ para FM con $k_f = 1\text{ kHz}$.}
+        \label{fig:EspectrogramaU(t)_kf1}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{EspectrogramaU(t)_kf5.png}
+        \caption{Señal $u(t)$ para FM con $k_f = 5\text{ kHz}$.}
+        \label{fig:EspectrogramaU(t)_kf5}
+    \end{subfigure}
+    \caption{Espectrogramas de u(t) para las señales modulads con portadora $f_c = 12\text{ kHz}$ para distintos valores de sensibilidad de frecuencia $k_f$.}
+    \label{fig:ej1_voz_fm_2}
+\end{figure}
+
+%%%%%%%%%%%%%%%%aca hay q decir alguna gilada asi no queda todo junto creo
+
+Las señales de salida del derivador tienen la forma $u(t)=A_{(t)}sen(\theta_{(t)})$, al pasar por el bloque que las elevará al cuadrado, la salida resultante será $c(t)=A_{(t)}^2 sen^2(\theta_{(t)}) = \frac{A_{(t)}^2}{2} - \frac{A_{(t)}^2}{2} cos(2\theta_{(t)})$, por lo que en esta etapa de la demodulación, la señal cuenta con un valor medio dsitinto de 0.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{c(t)_tiempo_kf1k.png}
+        \caption{Señal $c(t)$ en el dominio del tiempo.}
+        \label{fig:ct_tiempo_kf1k}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{c(t)_espectrograma_kf1k.png}
+        \caption{Espectrograma de $c(t)$.}
+        \label{fig:ct_espec_kf1k}
+    \end{subfigure}
+    \caption{Análisis temporal y espectral de la señal $c(t) = u^2(t)$ para \texttt{fm\_voz\_fc12k\_kf1k}.}
+    \label{fig:ct_kf1k}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{c(t)_tiempo_kf5k.png}
+        \caption{Señal $c(t)$ en el dominio del tiempo.}
+        \label{fig:ct_tiempo_kf5k}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{c(t)_espectrograma_kf5k.png}
+        \caption{Espectrograma de $c(t)$.}
+        \label{fig:ct_espec_kf5k}
+    \end{subfigure}
+    \caption{Análisis temporal y espectral de la señal $c(t) = u^2(t)$ para \texttt{fm\_voz\_fc12k\_kf5k}.}
+    \label{fig:ct_kf5k}
+\end{figure}
+
+Como el valor medio $\frac{A_{(t)}^2}{2}$ contiene la información del mensaje, debemos eliminar la componente de alta frecuencia que no pertenece a la banda base utilizando un filtro pasabajos
+
+\section{Conclusión}
+
+A lo largo de este trabajo práctico se pudimos observar cómo las distintas características de una señal, como la amplitud, la frecuencia y la fase, afectan su comportamiento en el dominio del tiempo. Notamos que modificar la amplitud cambia los valores pico máximos y mínimos de la señal, mientras que modificar su frecuencia altera la cantidad de oscilaciones por unidad de tiempo y, en consecuencia, su período. Además, un cambio en la fase produce un desplazamiento horizontal de la señal.
+También analizamos el comportamiento de señales obtenidas mediante la suma de cosenos, observando cómo la combinación de distintas frecuencias puede modificar la forma de onda y generar una senoidal envolvente para la señal resultante de la suma. Además, mediante el análisis de un archivo de audio se pudo observar la diferencia entre una señal generada matemáticamente y una señal real, así como la importancia de la frecuencia de muestreo para representar adecuadamente una señal de forma digital.
+Finalmente, se estudió una señal modulada en amplitud, comprobando que es posible mantener las oscilaciones de una señal portadora mientras su amplitud varía periódicamente de acuerdo con una señal moduladora. Esto nos permitió comprender cómo los parámetros que representan a las señales pueden modificarse para cambiar las características de una señal
+En definitiva, en el presente trabajo práctico hemos podido familiarizarnos con el uso de Python para el cálculo de FFT's, relacionando el comportamiento temporal de las señales con su contraparte en el dominio de la frecuencia. Hemos también aprendido a leer y analizar espectrogramas, y a modular y demodular señales. También nos pareció muy interesante el uso del programa Audacity, y nos gustó particularmente la demodulación de múltiples audios acoplados en un mismo archivo.
+
+\end{document}

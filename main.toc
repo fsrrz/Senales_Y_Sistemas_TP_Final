@@ -1,0 +1,16 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {0}Introducción}{2}{section.0}%
+\contentsline {section}{\numberline {1}Generación de Cosenos}{2}{section.1}%
+\contentsline {section}{\numberline {2}Suma de Cosenos}{3}{section.2}%
+\contentsline {section}{\numberline {3}Lectura de un archivo de audio}{4}{section.3}%
+\contentsline {section}{\numberline {4}Generación de Tonos}{6}{section.4}%
+\contentsline {section}{\numberline {5}Observación de una señal desconocida}{6}{section.5}%
+\contentsline {section}{\numberline {6}Espectro de un tono modulado }{7}{section.6}%
+\contentsline {section}{\numberline {7}Espectrograma de una señal de voz}{10}{section.7}%
+\contentsline {section}{\numberline {8}Demodulación (AM)}{13}{section.8}%
+\contentsline {section}{\numberline {9}Dos emisoras en un mismo archivo}{16}{section.9}%
+\contentsline {section}{\numberline {10}Recepción de un archivo desconocido}{18}{section.10}%
+\contentsline {section}{\numberline {11}Modulación en frecuencia}{21}{section.11}%
+\contentsline {section}{\numberline {12}Ancho de banda}{25}{section.12}%
+\contentsline {section}{\numberline {13}Demodulación}{26}{section.13}%
+\contentsline {section}{\numberline {14}Conclusión}{29}{section.14}%
