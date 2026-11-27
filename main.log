@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.27)  27 NOV 2026 15:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.27)  27 NOV 2026 18:12
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1289,7 +1289,48 @@ File: c(t)_espectrograma_kf5k.png Graphic file (type png)
 <use c(t)_espectrograma_kf5k.png>
 Package pdftex.def Info: c(t)_espectrograma_kf5k.png  used on input line 1279.
 (pdftex.def)             Requested size: 203.79958pt x 114.63582pt.
- [29 <./c(t)_tiempo_kf1k.png> <./c(t)_espectrograma_kf1k.png> <./c(t)_tiempo_kf5k.png> <./c(t)_espectrograma_kf5k.png>] [30] (main.aux
+<m_original_tiempo.png, id=403, 578.16pt x 274.626pt>
+File: m_original_tiempo.png Graphic file (type png)
+<use m_original_tiempo.png>
+Package pdftex.def Info: m_original_tiempo.png  used on input line 1296.
+(pdftex.def)             Requested size: 203.79958pt x 96.80357pt.
+<m_original_espectrograma.png, id=404, 578.16pt x 303.534pt>
+File: m_original_espectrograma.png Graphic file (type png)
+<use m_original_espectrograma.png>
+Package pdftex.def Info: m_original_espectrograma.png  used on input line 1303.
+(pdftex.def)             Requested size: 203.79958pt x 106.99342pt.
+<m_hat_fm_voz_fc12k_kf1k_tiempo.png, id=405, 578.16pt x 274.626pt>
+File: m_hat_fm_voz_fc12k_kf1k_tiempo.png Graphic file (type png)
+<use m_hat_fm_voz_fc12k_kf1k_tiempo.png>
+Package pdftex.def Info: m_hat_fm_voz_fc12k_kf1k_tiempo.png  used on input line 1316.
+(pdftex.def)             Requested size: 203.79958pt x 96.80357pt.
+<m_hat_fm_voz_fc12k_kf1k_espectrograma.png, id=406, 578.16pt x 303.534pt>
+File: m_hat_fm_voz_fc12k_kf1k_espectrograma.png Graphic file (type png)
+<use m_hat_fm_voz_fc12k_kf1k_espectrograma.png>
+Package pdftex.def Info: m_hat_fm_voz_fc12k_kf1k_espectrograma.png  used on input line 1323.
+(pdftex.def)             Requested size: 203.79958pt x 106.99342pt.
+ [29 <./c(t)_tiempo_kf1k.png> <./c(t)_espectrograma_kf1k.png> <./c(t)_tiempo_kf5k.png> <./c(t)_espectrograma_kf5k.png> <./m_original_tiempo.png> <./m_original_espectrograma.png>]
+<m_hat_fm_voz_fc12k_kf5k_tiempo.png, id=420, 578.16pt x 274.626pt>
+File: m_hat_fm_voz_fc12k_kf5k_tiempo.png Graphic file (type png)
+<use m_hat_fm_voz_fc12k_kf5k_tiempo.png>
+Package pdftex.def Info: m_hat_fm_voz_fc12k_kf5k_tiempo.png  used on input line 1335.
+(pdftex.def)             Requested size: 203.79958pt x 96.80357pt.
+<m_hat_fm_voz_fc12k_kf5k_espectrograma.png, id=421, 578.16pt x 303.534pt>
+File: m_hat_fm_voz_fc12k_kf5k_espectrograma.png Graphic file (type png)
+<use m_hat_fm_voz_fc12k_kf5k_espectrograma.png>
+Package pdftex.def Info: m_hat_fm_voz_fc12k_kf5k_espectrograma.png  used on input line 1342.
+(pdftex.def)             Requested size: 203.79958pt x 106.99342pt.
+<etapas_tramo_fm_voz_fc12k_kf1k.png, id=422, 614.295pt x 542.025pt>
+File: etapas_tramo_fm_voz_fc12k_kf1k.png Graphic file (type png)
+<use etapas_tramo_fm_voz_fc12k_kf1k.png>
+Package pdftex.def Info: etapas_tramo_fm_voz_fc12k_kf1k.png  used on input line 1367.
+(pdftex.def)             Requested size: 203.79958pt x 179.81992pt.
+<etapas_tramo_fm_voz_fc12k_kf5k.png, id=423, 614.295pt x 542.025pt>
+File: etapas_tramo_fm_voz_fc12k_kf5k.png Graphic file (type png)
+<use etapas_tramo_fm_voz_fc12k_kf5k.png>
+Package pdftex.def Info: etapas_tramo_fm_voz_fc12k_kf5k.png  used on input line 1374.
+(pdftex.def)             Requested size: 203.79958pt x 179.81992pt.
+ [30 <./m_hat_fm_voz_fc12k_kf1k_tiempo.png> <./m_hat_fm_voz_fc12k_kf1k_espectrograma.png> <./m_hat_fm_voz_fc12k_kf5k_tiempo.png> <./m_hat_fm_voz_fc12k_kf5k_espectrograma.png>] [31 <./etapas_tramo_fm_voz_fc12k_kf1k.png> <./etapas_tramo_fm_voz_fc12k_kf5k.png>] (main.aux
 LaTeX Info: Redefining \. on input line 12.
 LaTeX Info: Redefining \% on input line 12.
 )
@@ -1306,17 +1347,17 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 39351 strings out of 467871
- 949754 string characters out of 5418859
+ 39432 strings out of 467871
+ 952486 string characters out of 5418859
  1810311 words of memory out of 5000000
- 67612 multiletter control sequences out of 15000+600000
+ 67688 multiletter control sequences out of 15000+600000
  645158 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,19n,104p,1632b,2347s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1000.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt0900.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0900.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1440.pk> <C:\Users\Faus\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/Faus/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (31 pages, 19288679 bytes).
+Output written on main.pdf (32 pages, 26481823 bytes).
 PDF statistics:
- 890 PDF objects out of 1000 (max. 8388607)
- 79 named destinations out of 1000 (max. 500000)
- 323 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 915 PDF objects out of 1000 (max. 8388607)
+ 84 named destinations out of 1000 (max. 500000)
+ 363 words of extra memory for PDF output out of 10000 (max. 10000000)
 

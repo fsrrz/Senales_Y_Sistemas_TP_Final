@@ -1245,7 +1245,7 @@ Que la magnitud del derivador diseñado crezca más lento a frecuencias más alt
 
 %%%%%%%%%%%%%%%%aca hay q decir alguna gilada asi no queda todo junto creo
 
-Las señales de salida del derivador tienen la forma $u(t)=A_{(t)}sen(\theta_{(t)})$, al pasar por el bloque que las elevará al cuadrado, la salida resultante será $c(t)=A_{(t)}^2 sen^2(\theta_{(t)}) = \frac{A_{(t)}^2}{2} - \frac{A_{(t)}^2}{2} cos(2\theta_{(t)})$, por lo que en esta etapa de la demodulación, la señal cuenta con un valor medio dsitinto de 0.
+Las señales de salida del derivador tienen la forma $u(t)=A_{(t)}sen(\theta_{(t)})$, al pasar por el bloque que las elevará al cuadrado, la salida resultante será $c(t)=A_{(t)}^2 sen^2(\theta_{(t)}) = \frac{A_{(t)}^2}{2} - \frac{A_{(t)}^2}{2} cos(2\theta_{(t)})$, por lo que en esta etapa de la demodulación, la señal cuenta con un valor medio distinto de 0.
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.48\textwidth}
@@ -1284,7 +1284,100 @@ Las señales de salida del derivador tienen la forma $u(t)=A_{(t)}sen(\theta_{(t
     \label{fig:ct_kf5k}
 \end{figure}
 
-Como el valor medio $\frac{A_{(t)}^2}{2}$ contiene la información del mensaje, debemos eliminar la componente de alta frecuencia que no pertenece a la banda base utilizando un filtro pasabajos
+Como el valor medio $\frac{A_{(t)}^2}{2}$ contiene la información del mensaje, debemos eliminar la componente de alta frecuencia que no pertenece a la banda base utilizando un filtro pasabajos. La frecuencia de corte tiene que ser coherente con el ancho de banda que contenga el audio original, al tratarse de una señal de audio, la frecuencia de corte debe rondar los 4 kHz.
+Para recuperar la envolvente, se le calcula la raíz cuadrada al doble de $c(t)$, donde al multiplicar por 2 se cancela el término que la divide y la raíz cuadrada elimina el cuadrado, quedando $A_{(t)}= 2\pi A_c f_c + 2\pi A_c k_f \ . \ m(t)$, por lo que para recuperar $m(t)$ todavía resta eliminar la contínua $2\pi A_c f_c$ y dividir por $2\pi A_c k_f$, donde obtendremos la señal demodulada $\hat{m(t)}$.
+
+%%%%%%%%%%%%%%%%%%%IMAGENES mhat y m%%%%%%%%%%%%%%%%%%%
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_original_tiempo.png}
+        \caption{Señal ${m(t)}$ en el tiempo.}
+        \label{fig:m_tiempo}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_original_espectrograma.png}
+        \caption{Espectrograma de $m(t)$.}
+        \label{fig:m_espectro}
+    \end{subfigure}
+    \caption{Análisis temporal y espectral de la señal $m(t)$.}
+    \label{fig:m_original}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_hat_fm_voz_fc12k_kf1k_tiempo.png}
+        \caption{Señal $\hat{m(t)}$ con $k_f= 1 \text{ kHz}$ en el dominio del tiempo.}
+        \label{fig:mhat_tiempo_kf1k}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_hat_fm_voz_fc12k_kf1k_espectrograma.png}
+        \caption{Espectrograma de $\hat{m(t)}$ con $k_f= 1 \text{ kHz}$.}
+        \label{fig:mhat_espec_kf1k}
+    \end{subfigure}
+    \caption{Análisis temporal y espectral de la señal $\hat{m(t)}$ para $k_f= 1 \text{ kHz}$.}
+    \label{fig:mhat_kf1k}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_hat_fm_voz_fc12k_kf5k_tiempo.png}
+        \caption{Señal $\hat{m(t)}$ con $k_f= 5 \text{ kHz}$ en el dominio del tiempo.}
+        \label{fig:mhat_tiempo_kf5k}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{m_hat_fm_voz_fc12k_kf5k_espectrograma.png}
+        \caption{Espectrograma de $\hat{m(t)}$ con $k_f= 5 \text{ kHz}$.}
+        \label{fig:mhat_espec_kf5k}
+    \end{subfigure}
+    \caption{Análisis temporal y espectral de la señal $\hat{m(t)}$ para $k_f= 5 \text{ kHz}$.}
+    \label{fig:mhat_kf1k}
+\end{figure}
+
+\textbf{Comparación temporal:}
+
+Si bien en $t=0$ y $t \approx 7$ se aprecian picos abruptos, en general, podemos ver que la forma de onda se conserva con respecto a $m(t)$ y que los audios demodulados no se desplazan temporalmente, por lo que no se presentan cambios temporales introducidos por fase. Estos picos son introducidos ya que en el derivador diseñado, se asumen condiciones iniciales nulas, pero en la señal FM este valor inicial resulta distinto de 0.
+Además, podemos ver que gráficamente queda más clara la relación proporcional entre $k_f$ y la amplitud de la señal recuperada, por eso con $k_f=5 \text{ kHz}$ logramos recuperar una señal con amplitudes mayores.
+
+\textbf{Comparación espectral:}
+
+Lo primero que notamos al analizar los espectrogramas de las señales demoduladas es el efecto del pasabajos sobre las frecuencias por encima de los 4 kHz, las cuales tienen mucha menos energía luego de la modulación. Por otro lado, también se puede apreciar como para los componentes frecuencias que se encuentran por debajo de la frecuencia de corte presentan una distribución de energía similar, por lo que los mensajes recuperados deberían ser fieles al original. También se nota la diferencia entre los diferentes valores de la sensibilidad de frecuencia $k_f$, donde la modulación de 5 kHz presenta mayor densidad energética en frecuencias para las cuales la modulación con $k_f = 1 \text{ kHz}$ no.
+
+\textbf{Comparación de audio:}
+
+Como predijimos en la comparación temporal, la demulación con $k_f = 5 \text{ kHz}$ presenta un mayor volumen con respecto a la modulada con $k_f = 5 \text{ kHz}$, pero no resulta mayor que el audio original. Los picos abruptos que estaban presentes al principio y al final de las modulaciones resulta imperceptible a la hora de escuchar el audio. En general, ambas son reconstrucciones que resultan bastante parecidas al audio original, donde a la hora de escucharlos se notan diferencias leves en cuestiones como saturación extra y cambios en el volumen.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{etapas_tramo_fm_voz_fc12k_kf1k.png}
+        \caption{Señales del proceso de demodulación para señal FM con $k_f= 1 \text{ kHz}$.}
+        \label{fig:etapas_kf1k}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{etapas_tramo_fm_voz_fc12k_kf5k.png}
+        \caption{Señales del proceso de demodulación para señal FM con $k_f= 5 \text{ kHz}$.}
+        \label{fig:etapas_kf5k}
+    \end{subfigure}
+    \caption{Proceso de demodulación para señales FM con diferente $k_f$.}
+    \label{fig:etapas_demodulacion}
+\end{figure}
 
 \section{Conclusión}
 
