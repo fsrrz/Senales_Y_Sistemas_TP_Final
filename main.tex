@@ -771,7 +771,7 @@ Donde $M(\omega)$ es la trasnformada de Fourier del audio grabado, la cual tiene
 \textbf{¿Se escucha alguna diferencia entre v(t) y m(t)? ¿Y en el espectrograma?}
 \\
 \\
-En el audio v(t) se puede escuchar un pitido constante de una frecuencia alta para el oído humano, pero que todavía resulta escuchable. Esto se debe a que al multiplicar por un coseno de frecuencia $f_c$ a la señal modulada $s(t)$, estamos duplicando la frecuencia de modulación que estaba presente en dicha señal, por lo que el espectro va a tener magnitud diferente de 0 para frecuencias todavía más altas. 
+En el audio v(t) se puede escuchar un pitido constante de una frecuencia alta para el oído humano, pero que todavía resulta audible. Esto se debe a que al multiplicar por un coseno de frecuencia $f_c$ a la señal modulada $s(t)$, estamos duplicando la frecuencia de modulación que estaba presente en dicha señal, por lo que el espectro va a tener magnitud diferente de 0 para frecuencias todavía más altas. 
 
 \begin{figure}[H]
     \centering
@@ -812,7 +812,7 @@ Si analizamos el comportamiento de $\hat{m}(t)$ para los siguientes valores de p
 
 Este comportamiento aplica para el caso ideal, en donde el filtro pasabajos corta perfectamente en la frecuencia de corte que lo caracteriza, ya que si analizamos el espectrograma de la señal en donde $\phi = 90^\circ$, podemos ver como por debajo de los 7 kHz no se filtra ninguna componente de frecuencia pero sí pasan algunas componentes de valores más altos. Esto se debe a que el filtro pasabajos utilizado computacionalmente está lejos de ser un filtro ideal, por lo que es esperable que se filtren algunas componentes frecuenciales por encima de la frecuencia de corte, por lo que los valores máximos absolutos de la señal demodulada pueden no seguir la tendencia del caso ideal.
 \\\\
-En caso de que un receptor no se encuentre en fase con la portadora de la modulación AM, se van a ver afectadas las amplitudes que capte a lo largo del tiempo, donde el caso extremo se da cuando estén desfasados en 90^\circ, donde no va a captar la información del mensaje contenido en la modulación.  
+En caso de que un receptor no se encuentre en fase con la portadora de la modulación AM, se van a ver afectadas las amplitudes que capte a lo largo del tiempo, donde el caso extremo se da cuando estén desfasados en 90 grados, donde no va a captar la información del mensaje contenido en la modulación.  
 
 \section{Dos emisoras en un mismo archivo}
 
@@ -1180,7 +1180,7 @@ Teniendo en cuenta que el mensaje grabado $m(t)$ es una señal de audio, conside
 
 \textbf{¿Se cumple la regla de Carson? ¿A qué se deben las diferencias con lo estimado?}
 
-Los valores estimados no cumplen con la predicción de Ley de Carson. La diferencia entre los anchos de banda estimados por inspección de los espectrogramas y los teóricos se debe al rango de frecuencias sobre el cual se está realizando la aproximación, ya que para obtener los valores de $\tilde{B}_a$ y $\tilde{B}_b$ analizamos todo el rango de frecuencias, mientras que la regla de Carson aproxima el ancho de banda de transmisión que contiene el 98\% de la potencia total de la señal, por lo que ese 2\% restante solo está presente en la primera aproximación que realizamos, coincidiendo con los resultados obtenidos, donde las primeras aproximaciones dieron un ancho de banda mayor.
+Si bien los valores estimados ($\tilde{B}_a$ y $\tilde{B}_b$) no coinciden exactamente con los predichos por la regla de Carson, la aproximación resulta consistente con la teoría. La diferencia observada se debe al criterio utilizado en cada caso: al inspeccionar los espectrogramas en escala logarítmica hasta el piso de ruido ($-100\text{ dB/Hz}$), se incluye prácticamente todo el espectro visible de la señal. En cambio, la regla de Carson estima únicamente el ancho de banda que concentra el $98\%$ de la potencia total, descartando el $2\%$ restante distribuido en las bandas laterales más alejadas. Por este motivo, es esperable que la estimación visual arroje valores mayores a los teóricos.
 
 \textbf{¿Cómo se compara el ancho de banda de estas señales con el de la señal AM del TPE2?}
 
@@ -1188,14 +1188,14 @@ El ancho de banda de las señales FM es teóricamente infinito, no se encuentra 
 
 \section{Demodulación}
 
-Para diseñar un sistema discreto que aproxime una derivada a partir de la ubicación de sus polos y ceros, podemos empezar pensando en las características que deseamos que tenga su transformada Z $H(Z)$. Para esto, primero hay que tener en claro qué representan tanto los polos como los ceros en la transformada:
+Para diseñar un sistema discreto que aproxime una derivada a partir de la ubicación de sus polos y ceros, podemos empezar pensando en las características que deseamos que tenga su transformada Z ($H(Z)$). Para esto, primero hay que tener en claro qué representan tanto los polos como los ceros en la transformada:
 
 \begin{itemize}
     \item \textbf{Polos}: Representan los valores de Z para los cuales la transformada diverge ($H(z) \rightarrow \infty $). Además, los polos delimitan la Región de Convergencia (ROC), por lo que al momento de diseñar un sistema, resultan determinantes para características como la causalidad y la estabilidad del sistema.
     \item \textbf{Ceros}: Son los valores de z en donde la transformada vale 0 ($H(z)=0$), tienden a atenuar los componentes frecuenciales cercanas a su ángulo. Si el sistema resulta estable y  cuenta con un cero para algún z tal que $|z|=1$,  la respuesta en frecuencia $H(e^{jw})$ (la cual equivale a evaluar la transformada $H(z)\ / \ |z|=1$) anulará la componente frecuencial correspondiente a la posición del cero.
 \end{itemize}
 
-Teniendo en cuenta esto y considerando que un ssitema derivador anularía la continua, podemos deducir que la transformada Z de nuestro sistema necesita ser estable para admitir Transformada de Fourier y tener un cero en algún valor de z que se traduzca en anular el módulo de la respuesta en frecuencia ($|H(e^{jw})|=0$) para el valor correspondiente a la frecuencia cero ($z=e^{j0}=1$).
+Teniendo en cuenta esto y considerando que un sistema derivador anularía la continua, podemos deducir que la transformada Z de nuestro sistema necesita ser estable para admitir Transformada de Fourier y tener un cero en algún valor de z que se traduzca en anular el módulo de la respuesta en frecuencia ($|H(e^{jw})|=0$) para el valor correspondiente a la frecuencia cero ($z=e^{j0}=1$).
 \\
 Con esta información, sabemos que para anular la continua $H(z)$ necesita un cero en 1, por lo que su numerador sería $z-1$, entonces nos restaría definir el denominador de forma tal que el polo que elijamos determine una ROC que contenga al cículo unitario del plano complejo. La estabilidad la lograríamos con una ROC que cumpla que $|z|>p$ donde $p$ es un polo el cual debe cumplir que $|p|<1$ para contener el círculo unitario. Esto significa que técnicamente podríamos elegir entre cualquiera de esos infinitos puntos de $z$ para lograr un derivador, pero tenemos que tener en cuenta que cualquier polo distinto de 0 se traduce en una realimentación al sistema, la cual nos haría obtener un sistema que cumple con las características deseadas pero el mismo tendría una Respuesta al Impulso Infinita (IIR), complicando de más al sistema, por lo que el polo que más nos conviene elegir es $z=0$.\\
 Con todas estas consideraciones, la transformada Z que describe al sistema con las propiedades y características que deseamos es:
@@ -1239,7 +1239,7 @@ Que la magnitud del derivador diseñado crezca más lento a frecuencias más alt
         \caption{Señal $u(t)$ para FM con $k_f = 5\text{ kHz}$.}
         \label{fig:EspectrogramaU(t)_kf5}
     \end{subfigure}
-    \caption{Espectrogramas de u(t) para las señales modulads con portadora $f_c = 12\text{ kHz}$ para distintos valores de sensibilidad de frecuencia $k_f$.}
+    \caption{Espectrogramas de u(t) para las señales moduladas con portadora $f_c = 12\text{ kHz}$ para distintos valores de sensibilidad de frecuencia $k_f$.}
     \label{fig:ej1_voz_fm_2}
 \end{figure}
 
@@ -1284,7 +1284,7 @@ Las señales de salida del derivador tienen la forma $u(t)=A_{(t)}sen(\theta_{(t
     \label{fig:ct_kf5k}
 \end{figure}
 
-Como el valor medio $\frac{A_{(t)}^2}{2}$ contiene la información del mensaje, debemos eliminar la componente de alta frecuencia que no pertenece a la banda base utilizando un filtro pasabajos. La frecuencia de corte tiene que ser coherente con el ancho de banda que contenga el audio original, al tratarse de una señal de audio, la frecuencia de corte debe rondar los 4 kHz.
+Como el valor medio $\frac{A_{(t)}^2}{2}$ contiene la información del mensaje, debemos eliminar la componente de alta frecuencia que no pertenece a la banda base utilizando un filtro pasabajos. La frecuencia de corte tiene que ser coherente con el ancho de banda que contenga el audio original, al tratarse de una señal de audio de voz, la frecuencia de corte debe rondar los 4 kHz.
 Para recuperar la envolvente, se le calcula la raíz cuadrada al doble de $c(t)$, donde al multiplicar por 2 se cancela el término que la divide y la raíz cuadrada elimina el cuadrado, quedando $A_{(t)}= 2\pi A_c f_c + 2\pi A_c k_f \ . \ m(t)$, por lo que para recuperar $m(t)$ todavía resta eliminar la contínua $2\pi A_c f_c$ y dividir por $2\pi A_c k_f$, donde obtendremos la señal demodulada $\hat{m(t)}$.
 
 %%%%%%%%%%%%%%%%%%%IMAGENES mhat y m%%%%%%%%%%%%%%%%%%%
@@ -1358,7 +1358,7 @@ Lo primero que notamos al analizar los espectrogramas de las señales demodulada
 
 \textbf{Comparación de audio:}
 
-Como predijimos en la comparación temporal, la demulación con $k_f = 5 \text{ kHz}$ presenta un mayor volumen con respecto a la modulada con $k_f = 5 \text{ kHz}$, pero no resulta mayor que el audio original. Los picos abruptos que estaban presentes al principio y al final de las modulaciones resulta imperceptible a la hora de escuchar el audio. En general, ambas son reconstrucciones que resultan bastante parecidas al audio original, donde a la hora de escucharlos se notan diferencias leves en cuestiones como saturación extra y cambios en el volumen.
+Como predijimos en la comparación temporal, la demulación con $k_f = 5 \text{ kHz}$ presenta un mayor volumen con respecto a la modulada con $k_f = 1 \text{ kHz}$, pero no resulta mayor que el audio original. Los picos abruptos que estaban presentes al principio y al final de las modulaciones resulta imperceptible a la hora de escuchar el audio. En general, ambas son reconstrucciones que resultan bastante parecidas al audio original, donde a la hora de escucharlos se notan diferencias leves en cuestiones como saturación extra y cambios en el volumen.
 
 \begin{figure}[H]
     \centering
@@ -1378,6 +1378,253 @@ Como predijimos en la comparación temporal, la demulación con $k_f = 5 \text{ 
     \caption{Proceso de demodulación para señales FM con diferente $k_f$.}
     \label{fig:etapas_demodulacion}
 \end{figure}
+
+
+\textbf{Sumar ruido a señales AM y FM}
+
+Para evaluar el desempeño frente al ruido en las modulaciones AM y FM, se añade ruido blanco gaussiano a las señales moduladas antes de la etapa de demodulación, controlando su intensidad mediante la relación señal-ruido (\textit{Signal-to-Noise Ratio}, $\text{SNR}$). Este parámetro mide el cociente entre la potencia de la señal útil y la potencia del ruido expresado en decibeles.
+
+En particular, se analizan cinco escenarios de degradación creciente: $\text{SNR} = 30\text{ dB}$ (la potencia de la señal es $1000$ veces mayor que la del ruido), $20\text{ dB}$ ($100$ veces mayor), $10\text{ dB}$ ($10$ veces mayor), $5\text{ dB}$ ($3{,}16$ veces mayor) y $0\text{ dB}$ (la señal y el ruido poseen la misma potencia).\\
+
+\textbf{Diseño de Pre-énfasis y De-énfasis}
+\\
+El ruido a la salida del demodulador FM no afecta por igual a todas las
+frecuencias: su densidad espectral crece con el cuadrado de la frecuencia, por
+lo que las componentes agudas del mensaje son las más perjudicadas. Para
+mitigarlo, antes de modular se realzan los agudos del mensaje (pre-énfasis) y,
+luego de demodular, se los atenúa con el sistema inverso (de-énfasis). Por lo tanto, el pre-énfasis es un filtro
+pasaaltos y el de-énfasis un pasabajos.
+
+Para diseñarlos se usa que la respuesta en frecuencia es la transformada $Z$
+evaluada sobre el círculo unitario, $z=e^{j\omega}$. Al recorrer la mitad
+superior del círculo se recorren todas las frecuencias: $z=1$ ($\omega=0$)
+corresponde a las bajas y $z=-1$ ($\omega=\pi$) a las altas. La ganancia en
+cualquier punto del círculo se obtiene con la regla de las distancias:
+\[
+|H(e^{j\omega})|=\frac{\text{distancia desde } e^{j\omega} \text{ al cero}}
+{\text{distancia desde } e^{j\omega} \text{ al polo}}.
+\]
+Un cero reduce la ganancia cerca de donde se lo coloca, porque achica el
+numerador, y un polo la aumenta, porque achica el denominador.
+
+Como el pre-énfasis debe atenuar las bajas frecuencias, se coloca un cero en
+$z=\alpha$, con $0<\alpha<1$, cerca de $z=1$. Para que el sistema sea causal el
+grado del denominador debe ser al menos el del numerador, por lo que se agrega
+un polo en $z=0$. Este polo no modifica la magnitud, ya que cualquier punto del
+círculo unitario está a distancia $1$ de él. Queda
+\[
+H_{pre}(z)=\frac{z-\alpha}{z}=1-\alpha z^{-1}.
+\]
+Como la cascada no debe modificar la señal, $H_{pre}(z)\,H_{de}(z)=1$, y el
+de-énfasis resulta
+\[
+H_{de}(z)=\frac{z}{z-\alpha}=\frac{1}{1-\alpha z^{-1}}.
+\]
+
+Falta elegir $\alpha$. Como la voz ocupa hasta unos 4~kHz, no tiene sentido
+realzar frecuencias mayores, por lo que se adopta una frecuencia de corte
+$f_c=3{,}18$~kHz (estandar argentino en FM). Se la define como la frecuencia donde la potencia cae a la
+mitad respecto de su valor máximo. Evaluando $H_{de}$ en
+$z=e^{j\omega}$ y calculando el módulo al cuadrado se obtiene
+\[
+|H_{de}(e^{j\omega})|^2=\frac{1}{1-2\alpha\cos\omega+\alpha^2}.
+\]
+Como buscamos el maximo, queremos que el denominador sea lo mas chico posible, esto sucede cuando el coseno es maximo ($\omega = 0$) porque el termino que lo contiene esta restando.
+\[
+|H_{de}|^2_{max}=\frac{1}{(1-\alpha)^2}.
+\]
+La condición de corte es que en $\omega_c$ la amplitud sea la mitad del máximo:
+\[
+\frac{1}{1-2\alpha\cos\omega_c+\alpha^2}=\frac12\cdot\frac{1}{(1-\alpha)^2}.
+\]
+Despejando $\alpha$ queda
+\[
+\alpha=(2-\cos\omega_c)\pm\sqrt{(2-\cos\omega_c)^2-1}.
+\]
+Acá $\omega_c$ es la frecuencia de corte digital, en rad/muestra, y no la
+temporal, porque $H(z)$ trabaja con muestras y no con segundos:
+\[
+\omega_c=\frac{2\pi f_c}{f_s}=\frac{2\pi\cdot 3180}{96000}\approx 0{,}2081.
+\]
+Reemplazando se obtienen dos valores, $0{,}8127$ y $1{,}2305$. Solo el primero
+deja el polo dentro del círculo unitario, es decir, da un sistema estable, por
+lo que $\alpha=0{,}8127$ y
+\[
+H_{de}(z)=\frac{z}{z-0{,}8127},\qquad
+H_{pre}(z)=\frac{z-0{,}8127}{z}.
+\]
+
+
+\begin{figure}[htbp]
+    \centering
+    % --- Diagrama izquierdo: Pre-énfasis ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.9]
+            % Ejes
+            \draw[->] (-1.35,0) -- (1.45,0) node[right] {\small $\operatorname{Re}\{z\}$};
+            \draw[->] (0,-1.35) -- (0,1.45) node[above] {\small $\operatorname{Im}\{z\}$};
+            
+            % Círculo unitario
+            \draw[dashed, gray!80, thick] (0,0) circle (1);
+            
+            % Marcas de referencia en el círculo unitario
+            \node[below right, font=\scriptsize] at (1,0) {$1$};
+            \node[below left, font=\scriptsize] at (-1,0) {$-1$};
+            \node[above right, font=\scriptsize] at (0,1) {$j$};
+            \node[below right, font=\scriptsize] at (0,-1) {$-j$};
+            
+            % Polo en z = 0 (cruz)
+            \draw[thick, red!80!black] (-0.06,-0.06) -- (0.06,0.06);
+            \draw[thick, red!80!black] (-0.06,0.06) -- (0.06,-0.06);
+            
+            % Cero en z = 0.8127 (círculo)
+            \draw[thick, blue!80!black, fill=white] (0.8127,0) circle (0.06);
+            \node[above, font=\scriptsize, blue!80!black] at (0.72,0.08) {$0{,}8127$};
+        \end{tikzpicture}
+        \caption{$H_{\text{pre}}(z) = \dfrac{z - 0{,}8127}{z}$}
+    \end{subfigure}
+    \hfill
+    % --- Diagrama derecho: De-énfasis ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.9]
+            % Ejes
+            \draw[->] (-1.35,0) -- (1.45,0) node[right] {\small $\operatorname{Re}\{z\}$};
+            \draw[->] (0,-1.35) -- (0,1.45) node[above] {\small $\operatorname{Im}\{z\}$};
+            
+            % Círculo unitario
+            \draw[dashed, gray!80, thick] (0,0) circle (1);
+            
+            % Marcas de referencia en el círculo unitario
+            \node[below right, font=\scriptsize] at (1,0) {$1$};
+            \node[below left, font=\scriptsize] at (-1,0) {$-1$};
+            \node[above right, font=\scriptsize] at (0,1) {$j$};
+            \node[below right, font=\scriptsize] at (0,-1) {$-j$};
+            
+            % Cero en z = 0 (círculo)
+            \draw[thick, blue!80!black, fill=white] (0,0) circle (0.06);
+            
+            % Polo en z = 0.8127 (cruz)
+            \draw[thick, red!80!black] (0.8127-0.06,-0.06) -- (0.8127+0.06,0.06);
+            \draw[thick, red!80!black] (0.8127-0.06,0.06) -- (0.8127+0.06,-0.06);
+            \node[above, font=\scriptsize, red!80!black] at (0.72,0.08) {$0{,}8127$};
+        \end{tikzpicture}
+        \caption{$H_{\text{de}}(z) = \dfrac{z}{z - 0{,}8127}$}
+    \end{subfigure}
+    \caption{Diagramas de polos ($\times$) y ceros ($\circ$) en el plano $Z$ para $\alpha = 0{,}8127$.}
+    \label{fig:polos_ceros}
+\end{figure}
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+    % --- Módulo en escala lineal ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\textwidth,
+                height=5.6cm,
+                xlabel={Frecuencia $f$ [kHz]},
+                ylabel={$|H(e^{j\omega})|$},
+                xmin=0, xmax=48,
+                ymin=0, ymax=6,
+                grid=major,
+                major grid style={gray!30},
+                samples=200,
+                domain=0:48,
+                legend pos=north east,
+                legend style={font=\scriptsize, fill=white, fill opacity=0.85}
+            ]
+                % Pre-énfasis (módulo lineal)
+                \addplot[thick, blue!80!black] {sqrt(1 - 2*0.8127*cos(3.75*x) + 0.8127^2)};
+                \addlegendentry{$H_{\text{pre}}$}
+                
+                % De-énfasis (módulo lineal)
+                \addplot[thick, red!80!black] {1/sqrt(1 - 2*0.8127*cos(3.75*x) + 0.8127^2)};
+                \addlegendentry{$H_{\text{de}}$}
+                
+                % Cascada (constante en 1)
+                \addplot[thick, green!60!black, dashed] {1};
+                \addlegendentry{$H_{\text{casc}}$}
+                
+                % Frecuencia de corte fc = 3.18 kHz
+                \draw[dotted, thick, black!70] (axis cs:3.18,0) -- (axis cs:3.18,6);
+                \node[black!80, font=\scriptsize, anchor=north west] at (axis cs:3.5,5.7) {$f_c = 3{,}18\text{ kHz}$};
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Módulo}
+    \end{subfigure}
+    \hfill
+    % --- Fase en grados ---
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\textwidth,
+                height=5.6cm,
+                xlabel={Frecuencia $f$ [kHz]},
+                ylabel={$\angle H(e^{j\omega})$ [$^\circ$]},
+                xmin=0, xmax=48,
+                ymin=-65, ymax=65,
+                grid=major,
+                major grid style={gray!30},
+                samples=200,
+                domain=0:48,
+                legend pos=north east,
+                legend style={font=\scriptsize, fill=white, fill opacity=0.85}
+            ]
+                % Pre-énfasis
+                \addplot[thick, blue!80!black] {atan(0.8127*sin(3.75*x)/(1 - 0.8127*cos(3.75*x)))};
+                \addlegendentry{$H_{\text{pre}}$}
+                
+                % De-énfasis
+                \addplot[thick, red!80!black] {-atan(0.8127*sin(3.75*x)/(1 - 0.8127*cos(3.75*x)))};
+                \addlegendentry{$H_{\text{de}}$}
+                
+                % Cascada (constante en 0)
+                \addplot[thick, green!60!black, dashed] {0};
+                \addlegendentry{$H_{\text{casc}}$}
+                
+                % Frecuencia de corte fc = 3.18 kHz
+                \draw[dotted, thick, black!70] (axis cs:3.18,-65) -- (axis cs:3.18,65);
+            \end{axis}
+        \end{tikzpicture}
+        \caption{Fase}
+    \end{subfigure}
+    \caption{Respuestas en frecuencia (módulo y fase) del pre-énfasis, de-énfasis y su cascada para $\alpha = 0{,}8127$ y $f_s = 96\text{ kHz}$.}
+    \label{fig:respuesta_frecuencia_lineal}
+\end{figure}
+
+Posteriormente se realizo el mismo proceso que en el inciso anterior y se generaron los distintos audios con ruido para este caso.\\
+
+\textbf{¿Por qué no puede utilizarse el demodulador del TPE2 para recuperar el mensaje a partir de u(t)?}
+
+El demodulador del TPE2 sirve cuando la señal tiene una portadora de frecuencia fija (por ejemplo, $f_c = 8\text{ kHz}$), ya que al multiplicar por un coseno de esa frecuencia el espectro del mensaje baja hacia el rango de frecuencias original y un filtro pasabajos permite dejarlo limpio. En $u(t)$ no pasa lo mismo porque, tras derivar la señal FM, la frecuencia instantánea va cambiando según el mensaje, $f_i(t) = f_c + k_f m(t)$, y además arrastra la acumulación del mensaje en la fase. Si se multiplicara por un coseno de frecuencia fija como en el TPE2, la señal no caería ordenada en una banda fija ni recuperaría bien el mensaje. A eso se suma que en $u(t)$ la información está en cómo varía la amplitud (su envolvente) mientras la oscilación interna sigue cambiando de frecuencia, motivo por el cual hace falta usar un detector de envolvente (elevar al cuadrado, filtrar con pasabajos, sacar raíz, restar continua y escalar) y no el demodulador del TPE2.\\
+
+\textbf{¿Qué limita el valor máximo de kf para una fc dada?}
+
+La frecuencia instantánea es $f_i(t) = f_c + k_f m(t)$ y te dice qué tan rápido va cambiando la fase de la señal en cada momento. Cuando $k_f$ es más grande que $f_c$ y el mensaje $m(t)$ tiene valores negativos altos (asumiendo $|m(t)| \le 1$), la cuenta $f_c + k_f m(t)$ puede pasar de positiva a negativa.
+
+Que cruce por cero y se haga negativa significa que la fase pasa de avanzar a retroceder en ese instante. En este demodulador, al derivar la señal FM aparece adelante un factor proporcional a $f_c + k_f m(t)$, que actúa como amplitud de esa oscilación. Si ese factor se vuelve negativo, cambia de signo; pero como después el demodulador eleva al cuadrado, filtra y saca la raíz cuadrada, la raíz siempre devuelve un valor positivo o cero. Esa parte negativa queda ``dada vuelta'' hacia arriba, lo que deforma la señal y mete distorsión. Por eso, para una $f_c$ dada, $k_f$ no puede ser tan grande como para que $f_i(t)$ cruce a valores negativos.
+
+Otro límite para $k_f$ es que, al subirlo, la frecuencia se separa más de $f_c$ (debido a la relacion con $\Delta f$)y el espectro de la señal FM se ensancha. Si $k_f$ es muy grande, ese ensanchamiento puede hacer que la señal se salga del ancho de banda disponible, se acerque o pase del límite de Nyquist en una señal muestreada generando aliasing.\\
+
+
+\textbf{ ¿Cuál de las dos modulaciones se ve menos afectada por el ruido? ¿A qué costo?}
+
+
+Al escuchar los audios generados se nota que, para un mismo nivel de ruido, la señal FM con pre-énfasis y de-énfasis se percibe mucho más limpia y con el ruido mejor mitigado que en AM. En general, FM resiste mejor el ruido que AM, y el conjunto de pre-énfasis y de-énfasis ayuda a reducir todavía más el ruido en las frecuencias altas sin perder nitidez en el audio. La contrapartida principal está en que FM requiere un mayor ancho de banda que AM, lo que exige mayor cuidado respecto al criterio de Nyquist y a las interferencias fuera de la banda permitida.\\
+
+\textbf{¿Cómo podría mejorarse el receptor?}
+
+Para mejorar el receptor FM resulta útil incorporar pre-énfasis y de-énfasis en el sistema, ya que ayudan a atenuar el ruido respecto a no utilizarlos y ofrecen una mejor calidad frente a AM. También puede servir un filtro pasabanda previo a la demodulación para recortar ruido e interferencias fuera del rango de la señal modulada, ajustado según la señal de interés y su ancho de banda. A su vez, conviene evitar valores de $k_f$ demasiado altos que lleven la frecuencia instantánea a valores negativos, ya que esto introduce distorsión en la señal demodulada.
+
+
 
 \section{Conclusión}
 
