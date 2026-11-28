@@ -122,9 +122,9 @@
  
 \section{Introducción}\label{sec:intro}
 
-En el presente trabajo se estudian señales en el dominio del tiempo y de la frecuencia, y se explora el proceso de modulación y demodulación en amplitud. En primer lugar, se analizan múltiples señales generadas mediante código de Python, observando el efecto de su amplitud, frecuencia y fase en la representación gráfica en el tiempo. Asimismo, se muestrea y analiza un archivo en formato .WAV, y se explora el efecto de la frecuencia de muestreo en el trazado de la señal que representa.
+En el presente trabajo se estudian señales en los dominios del tiempo y de la frecuencia con el objetivo de analizar y comparar las técnicas de modulación y demodulación en amplitud (AM) y en frecuencia (FM), empleando Python y Audacity como herramientas de procesamiento. En una primera etapa se examinan señales cosenoidales y archivos de audio en formato WAV para observar el efecto de sus distintos parámetros, realizando análisis mediante la transformada de Fourier y espectrogramas, junto con los procesos de modulación y demodulación en AM. En una etapa posterior se desarrolla un estudio análogo para la modulación FM sobre tonos puros y señales de voz, evaluando su comportamiento frente al ruido y comparando ambos esquemas para identificar sus diferencias, ventajas y criterios de conveniencia según cada aplicación.
 
-Luego, se utiliza la FFT como herramienta para el análisis frecuencial de una señal, relacionándolo con su comportamiento temporal, y se emplean espectrogramas para estudiar cómo varía su contenido en frecuencia a lo largo del tiempo. Por último, se utiliza el programa Audacity para modular y demodular diferentes señales según sea requerido.
+Adicionalmente, a lo largo del trabajo se utilizó inteligencia artificial como herramienta de apoyo para la elaboración y depuración de códigos en Python, así como para asistir en la redacción y síntesis de distintas secciones del informe. Este recurso resultó especialmente útil para condensar desarrollos que resultaban extensos o reiterativos y para reorganizar y agrupar múltiples gráficos en figuras compuestas, permitiendo optimizar el espacio visual y cumplir con el límite máximo de 40 páginas establecido por la cátedra.
 
 \section{Generación de Cosenos}\label{sec:conclusiones}
 
@@ -1186,7 +1186,7 @@ Si bien los valores estimados ($\tilde{B}_a$ y $\tilde{B}_b$) no coinciden exact
 
 El ancho de banda de las señales FM es teóricamente infinito, no se encuentra acotado entre dos valores particulares en el espectro, pero la energía de las frecuencias que están por fuera del ancho de banda que predice la regla de Carson se va haciendo cada vez más pequeña, por lo que termina tendiendo a 0. En cambio, en las señales AM, el ancho de banda es igual al doble del ancho de banda del mensaje original.
 
-\section{Demodulación}
+\section{Demodulación (FM)}
 
 Para diseñar un sistema discreto que aproxime una derivada a partir de la ubicación de sus polos y ceros, podemos empezar pensando en las características que deseamos que tenga su transformada Z ($H(Z)$). Para esto, primero hay que tener en claro qué representan tanto los polos como los ceros en la transformada:
 
@@ -1624,13 +1624,101 @@ Al escuchar los audios generados se nota que, para un mismo nivel de ruido, la s
 
 Para mejorar el receptor FM resulta útil incorporar pre-énfasis y de-énfasis en el sistema, ya que ayudan a atenuar el ruido respecto a no utilizarlos y ofrecen una mejor calidad frente a AM. También puede servir un filtro pasabanda previo a la demodulación para recortar ruido e interferencias fuera del rango de la señal modulada, ajustado según la señal de interés y su ancho de banda. A su vez, conviene evitar valores de $k_f$ demasiado altos que lleven la frecuencia instantánea a valores negativos, ya que esto introduce distorsión en la señal demodulada.
 
+\section{FM estéreo}
 
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.95\textwidth,
+        height=6cm,
+        axis lines=left,
+        xmin=0, xmax=56,
+        ymin=0, ymax=1.5,
+        xtick={0,15,19,38},
+        xticklabels={0\,kHz, 15\,kHz, 19\,kHz, 38\,kHz},
+        xticklabel style={font=\footnotesize},
+        ytick=\empty,
+        xlabel={Frequency},
+        ylabel={Level},
+        ylabel style={rotate=0, at={(axis description cs:-0.02,0.85)}, anchor=east},
+        clip=false,
+      ]
+
+      % Señal L+R (0 a 15 kHz)
+      \addplot[thick, black] coordinates {(0,0) (2,1) (13,1) (15,0)};
+
+      % Marca punteada en 15 kHz
+      \addplot[dashed, gray] coordinates {(15,0) (15,1)};
+
+      % Piloto de 19 kHz
+      \addplot[thick, black] coordinates {(19,0) (19,0.3)};
+
+      % Señal L-R: banda lateral inferior (23 a 38 kHz)
+      \addplot[thick, black] coordinates {(23,0) (25,1) (36,1) (38,0)};
+
+      % Señal L-R: banda lateral superior (38 a 53 kHz)
+      \addplot[thick, black] coordinates {(38,0) (40,1) (51,1) (53,0)};
+
+      % Etiquetas
+      \node at (axis cs:7,1.3)  {\textbf{L+R Signal}};
+      \node at (axis cs:19,0.6) {\textbf{Pilot}};
+      \node at (axis cs:38,1.3) {\textbf{L-R Signal}};
+
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Espectro de una señal FM estéreo multiplexada. La banda L+R ocupa de 0 a 15\,kHz.}
+\end{figure}
+
+Para transmitir audio en FM estéreo manteniendo compatibilidad con los receptores mono antiguos, la emisora no envía los canales izquierdo ($L$) y derecho ($R$) por separado, sino una señal compuesta denominada señal multiplex. Si una radio mono recibiera únicamente el canal $L$, se perdería la mitad de la información sonora, y como tanto $L$ como $R$ ocupan el mismo ancho de banda (alrededor de $15\text{ kHz}$), sumarlos directamente impediría separarlos luego. La solución consiste en combinar ambos canales en suma y resta, ubicando cada bloque en distintas regiones del espectro. En la primera banda ($0$ a $15\text{ kHz}$, primer trapecio a la izquierda de la figura) se encuentra el canal base con la suma $L + R$, de modo que un receptor mono filtra esa porción y reproduce el audio completo. En $19\text{ kHz}$ se inserta un tono piloto que le avisa al receptor que la emisión es estéreo y sirve como referencia para ubicar la frecuencia de $38\text{ kHz}$, donde se encuentra centrada la siguiente banda con la señal diferencia $L - R$.
+
+En el receptor estéreo, primero se obtiene la información de $L + R$ que está en banda base y se guarda, y luego se demodula la banda centrada en $38\text{ kHz}$ para llevar $L - R$ nuevamente a banda base. Finalmente, a partir de ambas señales se reconstruyen los canales originales $L$ y $R$ mediante las siguientes expresiones:
+\[
+L = \frac{(L + R) + (L - R)}{2} \qquad \text{y} \qquad R = \frac{(L + R) - (L - R)}{2}
+\]
+
+
+
+\begin{figure}[htbp]
+  \centering
+
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{espectro_multiplex.png}
+    \caption{Espectro completo (0 a 96 kHz).}
+    \label{fig:espectro}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{espectro_multiplex_zoom.png}
+    \caption{Zoom del espectro (0 a 60 kHz).}
+    \label{fig:espectro-zoom}
+  \end{subfigure}
+
+  \vspace{0.5em}
+
+  \begin{subfigure}[t]{0.75\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{espectrograma_multiplex.png}
+    \caption{Espectrograma (ventana Hann de 4096 muestras, 50\,\% de solapamiento).}
+    \label{fig:espectrograma}
+  \end{subfigure}
+
+  \caption{Espectro y espectrograma de la señal multiplex de \texttt{multiplex.wav}, muestreada a 192\,kHz.}
+  \label{fig:multiplex}
+\end{figure}
+
+En la Figura~\ref{fig:multiplex} se muestran el espectro y el espectrograma de la señal multiplex entregada. En el espectro se observa, en primer lugar, la banda base de $0$ a $15\text{ kHz}$ correspondiente a la señal suma $L + R$. A continuación aparece el tono piloto en $19\text{ kHz}$ como un pico muy angosto y de gran amplitud, el cual actúa como referencia de sincronismo e indica que la transmisión es estéreo. Por encima de este tono se encuentra la banda estéreo centrada en $38\text{ kHz}$ (entre $23$ y $53\text{ kHz}$), donde se observan dos mitades espejadas respecto de dicha frecuencia central que representan el espectro de la señal diferencia $L - R$ desplazado en frecuencia. Finalmente, alrededor de los $57\text{ kHz}$ (por encima de los $55\text{ kHz}$), se distingue el canal RDS, encargado de transportar datos digitales auxiliares como el nombre de la emisora o texto informativo sin interferir con el audio (Informacion no menccionada en la forma de transmision de FM estéreo).
+
+Por su parte, el espectrograma permite apreciar la evolución temporal de estas mismas componentes. El tono piloto de $19\text{ kHz}$ se visualiza de forma nítida como una línea horizontal continua y constante a lo largo de toda la grabación, al igual que la franja correspondiente al canal RDS en $57\text{ kHz}$. En cambio, tanto la banda base $L + R$ como la banda estéreo centrada en $38\text{ kHz}$ presentan variaciones de energía en el tiempo acordes al contenido musical del audio, manteniendo entre sí las franjas oscuras o espacios vacíos de separación que evitan que las señales se superpongan.\\
+
+\textbf{¿Por qué se transmiten la suma y la diferencia de los canales en lugar de cada canal por separado?}
+
+La transmisión de la suma ($L + R$) y la diferencia ($L - R$) de los canales en lugar de enviarlos por separado responde a un criterio de retrocompatibilidad con los receptores monofónicos. Si en la banda base (de $0$ a $15\text{ kHz}$) se transmitiera únicamente el canal $L$ o el canal $R$, una radio mono perdería aproximadamente la mitad de la información sonora. En cambio, al ubicar allí la suma $L + R$, cualquier receptor mono solo necesita filtrar esa banda base para reproducir el audio completo en un único canal sin pérdida de contenido, ignorando las componentes de mayor frecuencia. Por su parte, los receptores estéreo aprovechan tanto esa suma en banda base como la señal diferencia $L - R$ transmitida en una frecuencia superior para reconstruir ambos canales por separado.
 
 \section{Conclusión}
 
-A lo largo de este trabajo práctico se pudimos observar cómo las distintas características de una señal, como la amplitud, la frecuencia y la fase, afectan su comportamiento en el dominio del tiempo. Notamos que modificar la amplitud cambia los valores pico máximos y mínimos de la señal, mientras que modificar su frecuencia altera la cantidad de oscilaciones por unidad de tiempo y, en consecuencia, su período. Además, un cambio en la fase produce un desplazamiento horizontal de la señal.
-También analizamos el comportamiento de señales obtenidas mediante la suma de cosenos, observando cómo la combinación de distintas frecuencias puede modificar la forma de onda y generar una senoidal envolvente para la señal resultante de la suma. Además, mediante el análisis de un archivo de audio se pudo observar la diferencia entre una señal generada matemáticamente y una señal real, así como la importancia de la frecuencia de muestreo para representar adecuadamente una señal de forma digital.
-Finalmente, se estudió una señal modulada en amplitud, comprobando que es posible mantener las oscilaciones de una señal portadora mientras su amplitud varía periódicamente de acuerdo con una señal moduladora. Esto nos permitió comprender cómo los parámetros que representan a las señales pueden modificarse para cambiar las características de una señal
-En definitiva, en el presente trabajo práctico hemos podido familiarizarnos con el uso de Python para el cálculo de FFT's, relacionando el comportamiento temporal de las señales con su contraparte en el dominio de la frecuencia. Hemos también aprendido a leer y analizar espectrogramas, y a modular y demodular señales. También nos pareció muy interesante el uso del programa Audacity, y nos gustó particularmente la demodulación de múltiples audios acoplados en un mismo archivo.
+A lo largo de este trabajo práctico se logró integrar el análisis teórico con la implementación práctica para comprender en profundidad los sistemas de modulación y demodulación en amplitud (AM) y en frecuencia (FM). El uso conjunto de herramientas como Python y Audacity, apoyado en recursos matemáticos como la FFT y los espectrogramas, permitió realizar un análisis más detallado de las distintas señales estudiadas. A partir de ello se compararon ambas técnicas de modulación, identificando sus principales características y limitaciones. Mientras que en AM el espectro conserva la estructura del mensaje desplazada alrededor de la portadora con un ancho de banda fijo, aunque su demodulación requiere sincronismo de fase, la modulación FM demanda un mayor ancho de banda, acotado en la práctica mediante la regla de Carson, y exige etapas de demodulación más complejas, como el derivador, el detector de envolvente y, para mitigar el ruido, los filtros de pre-énfasis y de-énfasis, cuyo diseño requirió un análisis matemático mediante la transformada $Z$ a través de la ubicación de polos y ceros. Finalmente, el estudio de canales compartidos, tanto en la separación de múltiples emisoras AM como en el análisis espectral de una señal FM estéreo, permitió observar cómo transmitir audio estéreo manteniendo compatibilidad con receptores monofónicos. En síntesis, el trabajo resultó de gran utilidad para interiorizar y profundizar el funcionamiento de ambos métodos de modulación.
 
 \end{document}
