@@ -314,7 +314,7 @@ Por el contrario, con el tono más grave, la vibración mecánica de las partíc
 \textbf{Comparación entre señal modulada y cosenoidal simple}
 
 
-Si observamos las señales representadas en la Figura~\ref{fig:am_coseno}, podemos notar que, mientras el coseno simple de 20 Hz (abajo) mantiene una amplitud constante, la señal modulada (arriba) presenta una amplitud variable en el tiempo que está determinada por una envolvente de 1 Hz, por lo que el patrón de dicha envolvente se repite cada 1 s. Además, también podemos notar que la cantidad de ciclos en 1 s de ambas señales es la misma, por lo que la señal modulada de la Figura~\ref{fig:am_coseno} tiene la misma frecuencia que el coseno simple de 20 Hz.
+Si observamos las señales representadas en la Figura 6, podemos notar que, mientras el coseno simple de 20 Hz (abajo) mantiene una amplitud constante, la señal modulada (arriba) presenta una amplitud variable en el tiempo que está determinada por una envolvente de 1 Hz, por lo que el patrón de dicha envolvente se repite cada 1 s. Además, también podemos notar que la cantidad de ciclos en 1 s de ambas señales es la misma, por lo que la señal modulada de la Figura 6 tiene la misma frecuencia que el coseno simple de 20 Hz.
 Este fenómeno se conoce como modulación en amplitud (AM), ya que la amplitud de una señal portadora, en este caso el coseno de 20 Hz, varía en función de otra señal de menor frecuencia, denominada señal moduladora. En este caso, la señal moduladora tiene una frecuencia de 1 Hz y es la responsable de producir la variación periódica de la amplitud de la portadora.
 
 
@@ -414,7 +414,7 @@ A continuación se adjuntan los gráficos de la FFT realizada por el código de 
     \label{fig:espectro_mu05}
 \end{figure}
 
-Al comparar los espectros de la Figura~\ref{fig:espectro_mu05}, vemos que la magnitud de la FFT no coincide con la del resultado analítico, sino que está escalada respecto de él. Las posiciones de los picos ($7800$, $8000$ y $8200$ Hz) y la proporción entre ellos coinciden: las bandas laterales valen $1/4$ de la portadora en ambos casos. La diferencia está en la escala: en la transformada analítica las deltas pesan $\pi$ (portadora) y $\pi/4$ (bandas laterales), mientras que en la FFT los picos valen $1$ y $1/4$, es decir, hay un factor $\pi$ entre ambas. Este escalamiento no depende de la duración de la ventana temporal, sino de la cantidad de muestras $N$ con que se calcula la FFT.
+Al comparar los espectros de la Figura 8, vemos que la magnitud de la FFT no coincide con la del resultado analítico, sino que está escalada respecto de él. Las posiciones de los picos ($7800$, $8000$ y $8200$ Hz) y la proporción entre ellos coinciden: las bandas laterales valen $1/4$ de la portadora en ambos casos. La diferencia está en la escala: en la transformada analítica las deltas pesan $\pi$ (portadora) y $\pi/4$ (bandas laterales), mientras que en la FFT los picos valen $1$ y $1/4$, es decir, hay un factor $\pi$ entre ambas. Este escalamiento no depende de la duración de la ventana temporal, sino de la cantidad de muestras $N$ con que se calcula la FFT.
 
 \textbf{3. Repeticiones con diferentes duraciones}
 
@@ -542,8 +542,8 @@ A continuación, se representan los gráficos de magnitud en función de la frec
 
 
 
-Si analizamos las magnitudes presentes en la Figura~\ref{fig:fft_n}, podemos ver que también están escaladas con respecto a la transformada de la señal original $S(\omega)$. En el caso de la FFT, como es equivalente a muestrear la transformada de Fourier de la señal $s_0(t)$ ventaneada en las frecuencias $f_k = k \frac{f_s}{N}$, el factor de escalado depende de la cantidad de muestras procesadas en el tramo de interés ($N_L$), parámetro que depende únicamente del largo del tramo temporal que tomemos de la señal y de la frecuencia de muestreo que utilicemos para tomar muestras.\\
-Idealmente, la magnitud de cada pico presente en la FFT es proporcional a $N_L$, factor independiente de la cantidad de puntos utilizados para representar la FFT. Por eso, en los casos donde se utiliza zero-padding, el factor de escalamiento es el mismo (los picos de la Figura~\ref{fig:fft_n} valen aproximadamente $106$ en los tres casos), y lo único que cambia entre los diferentes gráficos es la resolución con la que se muestrea la transformada $S(\omega)$, donde el parecido entre los gráficos de FFT y la transformada es proporcional a la cantidad de puntos que se tomen.
+Si analizamos las magnitudes presentes en la Figura 10, podemos ver que también están escaladas con respecto a la transformada de la señal original $S(\omega)$. En el caso de la FFT, como es equivalente a muestrear la transformada de Fourier de la señal $s_0(t)$ ventaneada en las frecuencias $f_k = k \frac{f_s}{N}$, el factor de escalado depende de la cantidad de muestras procesadas en el tramo de interés ($N_L$), parámetro que depende únicamente del largo del tramo temporal que tomemos de la señal y de la frecuencia de muestreo que utilicemos para tomar muestras.\\
+Idealmente, la magnitud de cada pico presente en la FFT es proporcional a $N_L$, factor independiente de la cantidad de puntos utilizados para representar la FFT. Por eso, en los casos donde se utiliza zero-padding, el factor de escalamiento es el mismo (los picos de la Figura 10 valen aproximadamente $106$ en los tres casos), y lo único que cambia entre los diferentes gráficos es la resolución con la que se muestrea la transformada $S(\omega)$, donde el parecido entre los gráficos de FFT y la transformada es proporcional a la cantidad de puntos que se tomen.
 \\
 \\
 \textbf{5. Comparación de FFT con resultado analítico con diferentes coeficientes y señal}
@@ -804,7 +804,7 @@ Si analizamos el comportamiento de $\hat{m}(t)$ para los siguientes valores de p
 \begin{itemize}
     \item $\phi=0^\circ : cos(0^\circ)=1 \implies \hat{m}(t)=\frac{1}{2}[1+\mu m(t)]$ / La señal al demodularse se recupera con su amplitud maxima.
     
-    \item $\phi=60^\circ : cos(0^\circ)=\frac{1}{2} \implies \hat{m}(t)=\frac{1}{4}[1+\mu m(t)]$ / La señal se va a recuperar con la mitad de su magnitud inicial.
+    \item $\phi=60^\circ : cos(60^\circ)=\frac{1}{2} \implies \hat{m}(t)=\frac{1}{4}[1+\mu m(t)]$ / La señal se va a recuperar con la mitad de su magnitud inicial.
 
     \item $\phi=90^\circ : cos(90^\circ)=0 \implies \hat{m}(t)=0$ / La señal se anula completamente.
     
@@ -967,7 +967,7 @@ $k_f=\Delta f=10$ Hz, por lo que la frecuencia instantánea
 $f_i(t)=f_c+k_f\,m(t)$ oscila entre $10$ Hz y $30$ Hz. La señal FM se generó
 según la ecuación~(6) del enunciado, aproximando la integral del mensaje con una
 suma acumulada (ecuación~(7)), con una frecuencia de muestreo de $1000$ Hz.
-En la Figura~\ref{fig:fm_ej1} se la muestra superpuesta con el mensaje.
+En la Figura 19 se la muestra superpuesta con el mensaje.
 
 \begin{figure}[htbp]
     \centering
@@ -990,7 +990,7 @@ En la Figura~\ref{fig:fm_ej1} se la muestra superpuesta con el mensaje.
     \label{fig:fm_ej1}
 \end{figure}
 
-Si la comparamos con la señal del Ejercicio 5 del TPE1, modulada en AM, vemos que en aquella la amplitud varía siguiendo al mensaje (su envolvente), mientras que la frecuencia de las oscilaciones se mantiene constante. En cambio, en la señal FM de la Figura~\ref{fig:fm_ej1} la amplitud es constante y lo que varía es la frecuencia: en las zonas donde el mensaje $m(t)$ toma valores altos las oscilaciones son más rápidas, por lo que la señal se ve más comprimida, y donde toma valores bajos son más lentas.
+Si la comparamos con la señal del Ejercicio 5 del TPE1, modulada en AM, vemos que en aquella la amplitud varía siguiendo al mensaje (su envolvente), mientras que la frecuencia de las oscilaciones se mantiene constante. En cambio, en la señal FM de la Figura 19 la amplitud es constante y lo que varía es la frecuencia: en las zonas donde el mensaje $m(t)$ toma valores altos las oscilaciones son más rápidas, por lo que la señal se ve más comprimida, y donde toma valores bajos son más lentas.
 
 \begin{figure}[H]
     \centering
@@ -1046,7 +1046,7 @@ Si la comparamos con la señal del Ejercicio 5 del TPE1, modulada en AM, vemos q
     \label{fig:ej1_s1_ffts}
 \end{figure}
 
-A partir de las Figuras~\ref{fig:ej1_s1_espectrogramas} y~\ref{fig:ej1_s1_ffts}, correspondientes a los espectrogramas y las FFT de la Serie 1 respectivamente, se analizará de forma individual cómo varían estas representaciones al modificar $f_{m}$. Asimismo, se realizará un análisis auditivo de los archivos \texttt{.wav} generados para cada señal de la serie.
+A partir de las Figuras 20 y 21, correspondientes a los espectrogramas y las FFT de la Serie 1 respectivamente, se analizará de forma individual cómo varían estas representaciones al modificar $f_{m}$. Asimismo, se realizará un análisis auditivo de los archivos \texttt{.wav} generados para cada señal de la serie.
 \begin{itemize}
     \item \textbf{\boldmath$f_m = 2\text{ Hz}$:} En su espectrograma se observa una variación temporal sinusoidal entre $700\text{ Hz}$ y $1300\text{ Hz}$, lo cual resulta consistente con una desviación de $\Delta f = 300\text{ Hz}$ respecto de la portadora $f_c = 1000\text{ Hz}$. Por su parte, la FFT muestra una banda de frecuencias concentrada aproximadamente entre $700\text{ Hz}$ y $1300\text{ Hz}$, compuesta por líneas discretas espaciadas cada $2\text{ Hz}$, cuyas amplitudes son mayores en los extremos y disminuyen hacia el centro en $1000\text{ Hz}$. Finalmente, a nivel auditivo, el audio generado se percibe como un sonido oscilante similar al de una sirena.
     \item \textbf{\boldmath$f_m = 100\text{ Hz}$:} En el espectrograma correspondiente a esta frecuencia deja de observarse una forma sinusoidal y pasan a distinguirse líneas horizontales de frecuencia constante a lo largo del tiempo, cuya intensidad disminuye a medida que se alejan de los $1000\text{ Hz}$. Su FFT muestra bandas discretas espaciadas cada $100\text{ Hz}$ con una envolvente curva que se asemeja a dos picos superpuestos. En cuanto al audio generado, desaparece el carácter ondulatorio tipo sirena y se percibe un sonido más plano; si bien no es un tono puro, la combinación de tonos produce una sensación estacionaria similar a la de ciertas bocinas de vehículos no convencionales.
@@ -1106,7 +1106,7 @@ A partir de las Figuras~\ref{fig:ej1_s1_espectrogramas} y~\ref{fig:ej1_s1_ffts},
     \label{fig:ej1_s2_ffts}
 \end{figure}
 
-A partir de las Figuras~\ref{fig:ej1_s2_espectrogramas} y~\ref{fig:ej1_s2_ffts}, correspondientes a los espectrogramas y las FFT de la Serie 2 respectivamente, se procederá a realizar el mismo análisis que en la Serie 1 pero ahora variando el valor de $\Delta f$.
+A partir de las Figuras 22 y 23, correspondientes a los espectrogramas y las FFT de la Serie 2 respectivamente, se procederá a realizar el mismo análisis que en la Serie 1 pero ahora variando el valor de $\Delta f$.
 \begin{itemize}
     \item \textbf{\boldmath$\Delta f = 30\text{ Hz}$:} En el espectrograma se observa una línea horizontal muy brillante en $1000$ Hz, acompañada de líneas más tenues en $900$ y $1100$ Hz. Este patrón se repite con una separación de $100$ Hz, y las líneas pierden brillo hasta desaparecer. La FFT muestra un pico central de gran amplitud en $1000$ Hz, seguido de picos de menor amplitud en $900$ y $1100$ Hz, y los picos simétricos siguientes son prácticamente nulos. En cuanto al sonido, se escucha un tono continuo y constante, similar al tono de espera de un teléfono de línea.
     \item \textbf{\boldmath$\Delta f = 100\text{ Hz}$:} En este espectrograma siguen apareciendo líneas horizontales, pero la franja visible se ensancha y abarca un rango de frecuencias mayor antes de atenuarse por completo. Las líneas continúan espaciadas $100$ Hz, igual que en el caso anterior. En la FFT, la portadora de $1000$ Hz sigue siendo la componente de mayor amplitud, pero a diferencia del caso anterior la atenuación es más suave, recién a partir de la cuarta línea a cada lado de la portadora los valores son prácticamente nulos. El audio vuelve a sonar como un tono de teléfono, aunque con un timbre algo más grave y más amplio.
@@ -1116,7 +1116,7 @@ A partir de las Figuras~\ref{fig:ej1_s2_espectrogramas} y~\ref{fig:ej1_s2_ffts},
 \textbf{¿Por qué con $f_m$ chico se escucha una sirena y con $f_m$ grande se escucha un sonido distinto? Relacionar con el espectro.}
 
 
-Cuando $f_m$ es muy baja ($2\text{ Hz}$), las componentes espectrales del audio están tan juntas que el oído no las logra diferenciar por separado, por lo que escuchamos cómo varía la frecuencia instantánea en el tiempo, la cual sigue una forma sinusoidal en el espectrograma correspondiente a $f_m=$ En cambio, cuando $f_m$ es alta ($100\text{ Hz}$ o $500\text{ Hz}$), las componentes están lo bastante separadas como para percibirse como un sonido estacionario con múltiples armónicos.
+Cuando $f_m$ es muy baja ($2\text{ Hz}$), las componentes espectrales del audio están tan juntas que el oído no las logra diferenciar por separado, por lo que escuchamos cómo varía la frecuencia instantánea en el tiempo, la cual sigue una forma sinusoidal en el espectrograma correspondiente a $f_m= 2 \text{ Hz}$ En cambio, cuando $f_m$ es alta ($100\text{ Hz}$ o $500\text{ Hz}$), las componentes están lo bastante separadas como para percibirse como un sonido estacionario con múltiples armónicos.
 
 \textbf{¿Qué parámetro determina la separación entre las componentes del espectro, y cuál el ancho
 total que ocupan?}
@@ -1144,7 +1144,7 @@ Del análisis anterior se observa una relación interesante: el parámetro $f_m$
 
 Al analizar los gráficos de la modulación FM de $m(t)$ para los distintos valores de $k_f$, se observan diferencias claras. Para $k_f = 1\text{ kHz}$, aparece una línea horizontal muy brillante en $12\text{ kHz}$ alrededor de la cual se distribuye el contenido de la voz, aproximadamente entre $5\text{ kHz}$ y $19\text{ kHz}$ en los tramos más intensos. El ancho espectral varía en el tiempo. Para $k_f = 5\text{ kHz}$, la línea en $12\text{ kHz}$ permanece presente, pero el espectro se ensancha considerablemente, extendiéndose desde cerca de $0\text{ kHz}$ hasta mas $20\text{ kHz}$ en los picos de voz, con una mayor dispersión de la energía.
 
-En la Figura~\ref{fig:ej1_voz_fm} se aprecia que, a diferencia de la señal AM del TPE2 donde el contenido de la voz aparece como dos copias simétricas del espectro del mensaje con un ancho de banda fijo, en FM la energía se distribuye alrededor de $f_c$ sin conservar la estructura espectral original de la voz. Además, el ancho ocupado varía en el tiempo según la amplitud instantánea del mensaje, siendo mayor en los sonidos fuertes y casi nulo en las pausas. Al incrementar $k_f$ de $1$ a $5\text{ kHz}$, el espectro se ensancha notablemente, mientras que en AM el parámetro $\mu$ no altera el ancho de banda. Por último, en ambos casos se distingue una línea en la frecuencia de la portadora, en AM corresponde a la componente portadora siempre presente, mientras que en FM refleja los instantes en los que $m(t)$ es pequeño y la frecuencia instantánea permanece próxima a $f_c$.
+En la Figura 24 se aprecia que, a diferencia de la señal AM del TPE2 donde el contenido de la voz aparece como dos copias simétricas del espectro del mensaje con un ancho de banda fijo, en FM la energía se distribuye alrededor de $f_c$ sin conservar la estructura espectral original de la voz. Además, el ancho ocupado varía en el tiempo según la amplitud instantánea del mensaje, siendo mayor en los sonidos fuertes y casi nulo en las pausas. Al incrementar $k_f$ de $1$ a $5\text{ kHz}$, el espectro se ensancha notablemente, mientras que en AM el parámetro $\mu$ no altera el ancho de banda. Por último, en ambos casos se distingue una línea en la frecuencia de la portadora, en AM corresponde a la componente portadora siempre presente, mientras que en FM refleja los instantes en los que $m(t)$ es pequeño y la frecuencia instantánea permanece próxima a $f_c$.
  
 
 \section{Ancho de banda}
@@ -1701,7 +1701,7 @@ L = \frac{(L + R) + (L - R)}{2} \qquad \text{y} \qquad R = \frac{(L + R) - (L - 
   \begin{subfigure}[t]{0.75\textwidth}
     \centering
     \includegraphics[width=\textwidth]{espectrograma_multiplex.png}
-    \caption{Espectrograma (ventana Hann de 4096 muestras, 50\,\% de solapamiento).}
+    \caption{Espectrograma multiplexación en frecuencia.}
     \label{fig:espectrograma}
   \end{subfigure}
 
@@ -1709,7 +1709,7 @@ L = \frac{(L + R) + (L - R)}{2} \qquad \text{y} \qquad R = \frac{(L + R) - (L - 
   \label{fig:multiplex}
 \end{figure}
 
-En la Figura~\ref{fig:multiplex} se muestran el espectro y el espectrograma de la señal multiplex entregada. En el espectro se observa, en primer lugar, la banda base de $0$ a $15\text{ kHz}$ correspondiente a la señal suma $L + R$. A continuación aparece el tono piloto en $19\text{ kHz}$ como un pico muy angosto y de gran amplitud, el cual actúa como referencia de sincronismo e indica que la transmisión es estéreo. Por encima de este tono se encuentra la banda estéreo centrada en $38\text{ kHz}$ (entre $23$ y $53\text{ kHz}$), donde se observan dos mitades espejadas respecto de dicha frecuencia central que representan el espectro de la señal diferencia $L - R$ desplazado en frecuencia. Finalmente, alrededor de los $57\text{ kHz}$ (por encima de los $55\text{ kHz}$), se distingue el canal RDS, encargado de transportar datos digitales auxiliares como el nombre de la emisora o texto informativo sin interferir con el audio (Informacion no menccionada en la forma de transmision de FM estéreo).
+En la Figura 37 se muestran el espectro y el espectrograma de la señal multiplex entregada. En el espectro se observa, en primer lugar, la banda base de $0$ a $15\text{ kHz}$ correspondiente a la señal suma $L + R$. A continuación aparece el tono piloto en $19\text{ kHz}$ como un pico muy angosto y de gran amplitud, el cual actúa como referencia de sincronismo e indica que la transmisión es estéreo. Por encima de este tono se encuentra la banda estéreo centrada en $38\text{ kHz}$ (entre $23$ y $53\text{ kHz}$), donde se observan dos mitades espejadas respecto de dicha frecuencia central que representan el espectro de la señal diferencia $L - R$ desplazado en frecuencia. Finalmente, alrededor de los $57\text{ kHz}$ (por encima de los $55\text{ kHz}$), se distingue el canal RDS, encargado de transportar datos digitales auxiliares como el nombre de la emisora o texto informativo sin interferir con el audio (Informacion no menccionada en la forma de transmision de FM estéreo).
 
 Por su parte, el espectrograma permite apreciar la evolución temporal de estas mismas componentes. El tono piloto de $19\text{ kHz}$ se visualiza de forma nítida como una línea horizontal continua y constante a lo largo de toda la grabación, al igual que la franja correspondiente al canal RDS en $57\text{ kHz}$. En cambio, tanto la banda base $L + R$ como la banda estéreo centrada en $38\text{ kHz}$ presentan variaciones de energía en el tiempo acordes al contenido musical del audio, manteniendo entre sí las franjas oscuras o espacios vacíos de separación que evitan que las señales se superpongan.\\
 
